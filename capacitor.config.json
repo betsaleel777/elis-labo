@@ -1,0 +1,14 @@
+{
+  "appId": "com.hybrid.app",
+  "appName": "elisLab",
+  "webDir": "dist",
+  "android": {
+      "buildOptions": {
+        "keystorePath": "/home/thunderson/keystores/chaosmaster-keys.jks",
+        "keystoreAlias": "key0",
+        "keystorePassword": "process.env.KEYSTORE_PASS",
+        "keystoreAliasPassword": "process.env.KEYSTORE_PASS",
+        "releaseType": "APK"
+      }
+    }
+}

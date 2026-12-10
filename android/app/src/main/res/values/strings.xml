@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">android-hybrid</string>
+    <string name="title_activity_main">android-hybrid</string>
+    <string name="package_name">com.hybrid.app</string>
+    <string name="custom_url_scheme">com.hybrid.app</string>
+</resources>

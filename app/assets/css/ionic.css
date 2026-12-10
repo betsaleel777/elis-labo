@@ -1,0 +1,201 @@
+:root {
+  --ion-color-primary: var(--ui-primary);
+  --ion-color-primary-rgb: 255, 130, 0;
+  --ion-color-primary-contrast: var(--ui-text-inverted);
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--ui-color-primary-600);
+  --ion-color-primary-tint: var(--ui-color-primary-400);
+
+  --ion-color-secondary: var(--ui-secondary);
+  --ion-color-secondary-rgb: 0, 154, 68;
+  --ion-color-secondary-contrast: var(--ui-text-inverted);
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: var(--ui-color-secondary-600);
+  --ion-color-secondary-tint: var(--ui-color-secondary-400);
+
+  --ion-color-tertiary: #2f2f2f;
+  --ion-color-tertiary-rgb: 47, 47, 47;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #292929;
+  --ion-color-tertiary-tint: #444444;
+
+  --ion-color-success: var(--ui-success);
+  --ion-color-success-rgb: 1, 198, 90;
+  --ion-color-success-contrast: var(--ui-text-inverted);
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: var(--ui-color-success-600);
+  --ion-color-success-tint: var(--ui-color-success-400);
+
+  --ion-color-warning: var(--ui-warning);
+  --ion-color-warning-rgb: 234, 179, 5;
+  --ion-color-warning-contrast: var(--ui-text-inverted);
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: var(--ui-color-warning-600);
+  --ion-color-warning-tint: var(--ui-color-warning-400);
+
+  --ion-color-danger: var(--ui-error);
+  --ion-color-danger-rgb: 251, 44, 54;
+  --ion-color-danger-contrast: var(--ui-text-inverted);
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: var(--ui-color-error-600);
+  --ion-color-danger-tint: var(--ui-color-error-400);
+
+  --ion-color-light: var(--ui-bg-elevated);
+  --ion-color-light-rgb: 241, 245, 249;
+  --ion-color-light-contrast: var(--ui-text-highlighted);
+  --ion-color-light-contrast-rgb: 15, 23, 43;
+  --ion-color-light-shade: var(--ui-color-neutral-200);
+  --ion-color-light-tint: var(--ui-color-neutral-50);
+
+  --ion-color-medium: var(--ui-text-muted);
+  --ion-color-medium-rgb: 98, 116, 142;
+  --ion-color-medium-contrast: var(--ui-text-inverted);
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: var(--ui-color-neutral-600);
+  --ion-color-medium-tint: var(--ui-color-neutral-400);
+
+  --ion-color-dark: var(--ui-bg-inverted);
+  --ion-color-dark-rgb: 15, 23, 43;
+  --ion-color-dark-contrast: var(--ui-text-inverted);
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: var(--ui-color-neutral-950);
+  --ion-color-dark-tint: var(--ui-color-neutral-800);
+
+  --ion-background-color: var(--ui-bg);
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: var(--ui-text);
+  --ion-text-color-rgb: 49, 65, 88;
+
+  --ion-toolbar-background: var(--ui-bg);
+  --ion-toolbar-border-color: var(--ui-border);
+  --ion-tab-bar-background: var(--ui-bg);
+  --ion-tab-bar-background-focused: var(--ui-bg-elevated);
+  --ion-item-background: var(--ui-bg);
+
+  --ion-background-color-step-50: #f5f6f7;
+  --ion-background-color-step-100: #eaecee;
+  --ion-background-color-step-150: #e0e3e6;
+  --ion-background-color-step-200: #d6d9de;
+  --ion-background-color-step-250: #ccd0d5;
+  --ion-background-color-step-300: #c1c6cd;
+  --ion-background-color-step-350: #b7bdc5;
+  --ion-background-color-step-400: #adb3bc;
+  --ion-background-color-step-450: #a2aab4;
+  --ion-background-color-step-500: #98a0ac;
+  --ion-background-color-step-550: #8e97a3;
+  --ion-background-color-step-600: #838d9b;
+  --ion-background-color-step-650: #798492;
+  --ion-background-color-step-700: #6f7a8a;
+  --ion-background-color-step-750: #657182;
+  --ion-background-color-step-800: #5a6779;
+  --ion-background-color-step-850: #505e71;
+  --ion-background-color-step-900: #465469;
+  --ion-background-color-step-950: #3b4b60;
+
+  --ion-text-color-step-50: #3b4b60;
+  --ion-text-color-step-100: #465469;
+  --ion-text-color-step-150: #505e71;
+  --ion-text-color-step-200: #5a6779;
+  --ion-text-color-step-250: #657182;
+  --ion-text-color-step-300: #6f7a8a;
+  --ion-text-color-step-350: #798492;
+  --ion-text-color-step-400: #838d9b;
+  --ion-text-color-step-450: #8e97a3;
+  --ion-text-color-step-500: #98a0ac;
+  --ion-text-color-step-550: #a2aab4;
+  --ion-text-color-step-600: #adb3bc;
+  --ion-text-color-step-650: #b7bdc5;
+  --ion-text-color-step-700: #c1c6cd;
+  --ion-text-color-step-750: #ccd0d5;
+  --ion-text-color-step-800: #d6d9de;
+  --ion-text-color-step-850: #e0e3e6;
+  --ion-text-color-step-900: #eaecee;
+  --ion-text-color-step-950: #f5f6f7;
+}
+
+/* En sombre, Nuxt UI passe les couleurs sur la nuance 400 : on suit pour rgb/shade/tint. */
+.dark {
+  --ion-color-primary-rgb: 255, 153, 80;
+  --ion-color-primary-contrast-rgb: 15, 23, 43;
+  --ion-color-primary-shade: var(--ui-color-primary-500);
+  --ion-color-primary-tint: var(--ui-color-primary-300);
+
+  --ion-color-secondary-rgb: 69, 185, 101;
+  --ion-color-secondary-contrast-rgb: 15, 23, 43;
+  --ion-color-secondary-shade: var(--ui-color-secondary-500);
+  --ion-color-secondary-tint: var(--ui-color-secondary-300);
+
+  --ion-color-success-rgb: 5, 223, 114;
+  --ion-color-success-contrast-rgb: 15, 23, 43;
+  --ion-color-success-shade: var(--ui-color-success-500);
+  --ion-color-success-tint: var(--ui-color-success-300);
+
+  --ion-color-warning-rgb: 247, 201, 2;
+  --ion-color-warning-contrast-rgb: 15, 23, 43;
+  --ion-color-warning-shade: var(--ui-color-warning-500);
+  --ion-color-warning-tint: var(--ui-color-warning-300);
+
+  --ion-color-danger-rgb: 255, 102, 104;
+  --ion-color-danger-contrast-rgb: 15, 23, 43;
+  --ion-color-danger-shade: var(--ui-color-error-500);
+  --ion-color-danger-tint: var(--ui-color-error-300);
+
+  --ion-color-light-rgb: 29, 41, 61;
+  --ion-color-light-contrast-rgb: 255, 255, 255;
+  --ion-color-light-shade: var(--ui-color-neutral-900);
+  --ion-color-light-tint: var(--ui-color-neutral-700);
+
+  --ion-color-medium-rgb: 144, 161, 185;
+  --ion-color-medium-contrast-rgb: 15, 23, 43;
+  --ion-color-medium-shade: var(--ui-color-neutral-500);
+  --ion-color-medium-tint: var(--ui-color-neutral-300);
+
+  --ion-color-dark-rgb: 255, 255, 255;
+  --ion-color-dark-contrast-rgb: 15, 23, 43;
+  --ion-color-dark-shade: var(--ui-color-neutral-200);
+  --ion-color-dark-tint: var(--ui-color-neutral-100);
+
+  --ion-background-color-rgb: 15, 23, 43;
+  --ion-text-color-rgb: 226, 232, 240;
+
+  --ion-background-color-step-50: #1a2135;
+  --ion-background-color-step-100: #242c3f;
+  --ion-background-color-step-150: #2f3649;
+  --ion-background-color-step-200: #394152;
+  --ion-background-color-step-250: #444b5c;
+  --ion-background-color-step-300: #4e5666;
+  --ion-background-color-step-350: #596070;
+  --ion-background-color-step-400: #636b7a;
+  --ion-background-color-step-450: #6e7584;
+  --ion-background-color-step-500: #79808e;
+  --ion-background-color-step-550: #838a97;
+  --ion-background-color-step-600: #8e94a1;
+  --ion-background-color-step-650: #989fab;
+  --ion-background-color-step-700: #a3a9b5;
+  --ion-background-color-step-750: #adb4bf;
+  --ion-background-color-step-800: #b8bec9;
+  --ion-background-color-step-850: #c2c9d2;
+  --ion-background-color-step-900: #cdd3dc;
+  --ion-background-color-step-950: #d7dee6;
+
+  --ion-text-color-step-50: #d7dee6;
+  --ion-text-color-step-100: #cdd3dc;
+  --ion-text-color-step-150: #c2c9d2;
+  --ion-text-color-step-200: #b8bec9;
+  --ion-text-color-step-250: #adb4bf;
+  --ion-text-color-step-300: #a3a9b5;
+  --ion-text-color-step-350: #989fab;
+  --ion-text-color-step-400: #8e94a1;
+  --ion-text-color-step-450: #838a97;
+  --ion-text-color-step-500: #79808e;
+  --ion-text-color-step-550: #6e7584;
+  --ion-text-color-step-600: #636b7a;
+  --ion-text-color-step-650: #596070;
+  --ion-text-color-step-700: #4e5666;
+  --ion-text-color-step-750: #444b5c;
+  --ion-text-color-step-800: #394152;
+  --ion-text-color-step-850: #2f3649;
+  --ion-text-color-step-900: #242c3f;
+  --ion-text-color-step-950: #1a2135;
+}

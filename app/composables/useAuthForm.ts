@@ -1,0 +1,53 @@
+import type { FormSubmitEvent } from '@nuxt/ui'
+import * as v from 'valibot'
+import { AuthNative } from '~/native'
+import { loginErrorMessage } from '~/utils/auth'
+
+const authSchema = v.object({
+  username: v.pipe(v.string(), v.nonEmpty("Le nom d'utilisateur est obligatoire")),
+  password: v.pipe(v.string(), v.nonEmpty("Le mot de passe est obligatoire")),
+  host: v.pipe(v.string(), v.nonEmpty("Le nom de domaine de l'api est obligatoire")),
+  site: v.pipe(v.string(), v.nonEmpty("Le site est obligatoire"))
+})
+export type Credentials = v.InferInput<typeof authSchema>
+const createInitialState = (): Credentials => ({
+  username: '',
+  password: '',
+  host: '',
+  site:''
+})
+export const useAuthForm = () => {
+  const state = useState<Credentials>('auth-form', createInitialState)
+  const isValid = (schema: v.GenericSchema) => v.is(schema, state.value)
+  const loading = ref(false)
+  const toast = useToast()
+  const ionRouter = useIonRouter()
+
+  const onSubmit = async (event: FormSubmitEvent<Credentials>) => {
+    loading.value = true
+    try {
+      await AuthNative.login(event.data)
+      toast.add({
+        title: 'Connexion réussie',
+        color: 'success',
+      })
+      ionRouter.push('/')
+    } catch (error) {
+      toast.add({
+        title: 'Connexion impossible',
+        description: loginErrorMessage(error),
+        color: 'error',
+      })
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return {
+    isValid,
+    state,
+    authSchema,
+    loading,
+    onSubmit
+  }
+}

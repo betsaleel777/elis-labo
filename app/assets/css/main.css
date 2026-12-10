@@ -1,0 +1,30 @@
+@layer ionic, theme, base, components, utilities;
+
+@import "@ionic/vue/css/core.css" layer(ionic);
+@import "@ionic/vue/css/normalize.css" layer(ionic);
+@import "@ionic/vue/css/structure.css" layer(ionic);
+@import "@ionic/vue/css/typography.css" layer(ionic);
+@import "@ionic/vue/css/padding.css" layer(ionic);
+@import "@ionic/vue/css/float-elements.css" layer(ionic);
+@import "@ionic/vue/css/text-alignment.css" layer(ionic);
+@import "@ionic/vue/css/text-transformation.css" layer(ionic);
+@import "@ionic/vue/css/flex-utils.css" layer(ionic);
+@import "@ionic/vue/css/display.css" layer(ionic);
+@import "tailwindcss";
+@import "@nuxt/ui";
+@layer base {
+  ion-tab-bar {
+    border-top: var(--border);
+  }
+}
+
+@layer base {
+  /*
+   * Overlays Nuxt UI (Reka UI) rendus en ligne via `:portal="false"` dans un
+   * ion-modal : sans z-index explicite ils passent sous ion-header/ion-footer,
+   * qui sont en z-index 10.
+   */
+  ion-modal [data-reka-popper-content-wrapper] {
+    z-index: 11 !important;
+  }
+}
