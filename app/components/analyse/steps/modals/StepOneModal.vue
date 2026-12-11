@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm';
+import { useClients } from '~/composables/useClients';
 
-defineProps<{ isOpen?: boolean }>()
+const props = defineProps<{ isOpen?: boolean }>()
 
 const emit = defineEmits<{
   dismiss: []
@@ -14,21 +15,26 @@ const hasErrors = computed(() => (form.value?.errors?.length ?? 0) > 0)
 
 // Le formulaire est démonté à la fermeture : ni le montage ni le démontage ne doivent changer la couleur.
 watch(() => form.value?.errors?.length, (count, previous) => {
-  if (count !== undefined && previous !== undefined)
-    emit('error', count > 0)
+  if (count !== undefined && previous !== undefined) emit('error', count > 0)
 })
 
 const onNext = async () => {
   if (await form.value?.validate({ silent: true })) emit('validate')
 }
 
-const clients = [{ label: 'Client A', value: 'client-a' }, { label: 'Client B', value: 'client-b' }, { label: 'Client C', value: 'client-c' }]
+const { getList } = useClients()
+
+const clients = computed(() => getList.data.value.map(c => ({ label: c.title, value: c.uid })))
 const contacts = [{ label: 'Contact principal A', value: 'contact-a' }, { label: 'Contact principal B', value: 'contact-b' }]
 const ccContacts = [{ label: 'Contact CC A', value: 'cc-a' }, { label: 'Contact CC B', value: 'cc-b' }]
 const primarySamples = [{ label: 'ECH-0001', value: 'ech-0001' }, { label: 'ECH-0002', value: 'ech-0002' }]
 
-watch(() => state.value.clientUid, uid => state.value.clientLabel = clients.find(c => c.value === uid)?.label)
+watch(() => state.value.clientUid, uid => state.value.clientLabel = clients.value.find(c => c.value === uid)?.label ?? null)
 watch(() => state.value.contactUid, uid => state.value.contactLabel = contacts.find(c => c.value === uid)?.label)
+// La modale reste montée en permanence (Card.vue ne fait que basculer is-open) :
+// on lit donc à l'ouverture, ce qui prend en compte un téléchargement survenu
+// entre-temps. C'est une lecture SQLite, immédiate.
+watch(() => props.isOpen, open => { if (open) getList.execute() })
 </script>
 
 <template>

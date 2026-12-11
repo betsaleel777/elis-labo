@@ -20,7 +20,6 @@ data class SenaiteResponse<T>(
     val items: List<T> = emptyList(),
 )
 
-/** Profil renvoyé par GET <base>/users/current */
 @Serializable
 data class UserProfile(
     val username: String,
@@ -38,7 +37,7 @@ sealed interface LoginResult {
 }
 
 /**
- * État rendu au JS : y a-t-il des identifiants enregistrés ?
+ * État rendu au TS
  * Déterminé sans appel réseau, donc valable hors ligne.
  */
 @Serializable

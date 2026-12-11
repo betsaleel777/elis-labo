@@ -1,5 +1,6 @@
 package com.hybrid.app.network
 
+import com.hybrid.app.models.ClientServer
 import com.hybrid.app.models.Credentials
 import com.hybrid.app.models.SenaiteResponse
 import com.hybrid.app.models.UserProfile
@@ -35,11 +36,25 @@ object ApiClient {
                 ?: throw SerializationException("Champ 'authenticated' absent de /login")
         }
 
-    fun currentUser(credentials: Credentials): ApiResult<UserProfile> =
-        ApiTransport.get("users/current", credentials) { body ->
+    fun currentUser(): ApiResult<UserProfile> =
+        ApiTransport.get("users/current") { body ->
             apiJson.decodeFromString<SenaiteResponse<UserProfile>>(body)
                 .items
                 .firstOrNull()
                 ?: throw SerializationException("Réponse sans utilisateur")
+        }
+
+    /**
+     * GET <base>/clients?complete=true&limit=1000 — la liste pour le menu déroulant.
+     *
+     * `limit` est explicite : senaite.jsonapi pagine par défaut, et une liste
+     * tronquée n'apparaîtrait sous la forme d'aucune erreur.
+     */
+    fun getClientSelectList(): ApiResult<List<ClientServer>> =
+        ApiTransport.get(
+            path = "clients",
+            params = mapOf("complete" to "true", "limit" to "1000"),
+        ) { body ->
+            apiJson.decodeFromString<SenaiteResponse<ClientServer>>(body).items
         }
 }

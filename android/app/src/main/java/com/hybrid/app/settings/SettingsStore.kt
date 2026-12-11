@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.hybrid.app.models.UserProfile
 import kotlinx.serialization.json.Json
+import androidx.core.content.edit
 
 /**
  * Ce qu'on affiche : profil de l'utilisateur et préférences.
@@ -37,10 +38,10 @@ private val store: SharedPreferences
 object SettingsStore {
 
     fun saveProfile(profile: UserProfile) {
-        store.edit()
-            .putString(KEY_USERNAME, profile.username)
+        store.edit(commit = true) {
+            putString(KEY_USERNAME, profile.username)
             .putString(KEY_ROLES, json.encodeToString(profile.roles))
-            .commit()
+        }
     }
 
     fun profile(): UserProfile? {
@@ -57,33 +58,33 @@ object SettingsStore {
     }
 
     /** À la déconnexion : on efface l'identité, on garde la langue. */
-    fun clearProfile() {
-        store.edit()
-            .remove(KEY_USERNAME)
+    fun clear() {
+        store.edit(commit = true) {
+            remove(KEY_USERNAME)
             .remove(KEY_ROLES)
             .remove(KEY_LAST_LOGIN_AT)
             .remove(KEY_LAST_DATA_UPDATE_AT)
-            .commit()
+        }
     }
 
     /** "fr" ou "en". Survit à la déconnexion. */
     var language: String
         get() = store.getString(KEY_LANGUAGE, DEFAULT_LANGUAGE) ?: DEFAULT_LANGUAGE
         set(value) {
-            store.edit().putString(KEY_LANGUAGE, value).apply()
+            store.edit { putString(KEY_LANGUAGE, value) }
         }
 
     /** Horodatage ISO-8601, ou null si jamais. */
     var lastLoginAt: String?
         get() = store.getString(KEY_LAST_LOGIN_AT, null)
         set(value) {
-            store.edit().putString(KEY_LAST_LOGIN_AT, value).apply()
+            store.edit { putString(KEY_LAST_LOGIN_AT, value) }
         }
 
     /** Dernier téléchargement réussi, affiché sous « Mettre à jour les données ». */
     var lastDataUpdateAt: String?
         get() = store.getString(KEY_LAST_DATA_UPDATE_AT, null)
         set(value) {
-            store.edit().putString(KEY_LAST_DATA_UPDATE_AT, value).apply()
+            store.edit { putString(KEY_LAST_DATA_UPDATE_AT, value) }
         }
 }

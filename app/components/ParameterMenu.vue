@@ -7,11 +7,17 @@ const { profile, logout } = useAuthState()
 const ionRouter = useIonRouter()
 const toast = useToast()
 
+// Le contenu du popover est téléporté au niveau de <body>, hors de l'ion-router-outlet :
+// sans fermeture explicite il reste suspendu au-dessus de la page suivante.
+const open = ref(false)
+
 const loggingOut = ref(false)
 const onLogout = async () => {
   loggingOut.value = true
   try {
     await logout()
+    open.value = false
+    await nextTick()
     ionRouter.push('/login')
   } catch {
     toast.add({ title: 'Déconnexion impossible', color: 'error' })
@@ -35,7 +41,7 @@ const languages = [
 </script>
 
 <template>
-  <u-popover :content="{ align: 'end' }">
+  <u-popover v-model:open="open" :content="{ align: 'end' }">
     <button
       type="button"
       class="rounded-full"

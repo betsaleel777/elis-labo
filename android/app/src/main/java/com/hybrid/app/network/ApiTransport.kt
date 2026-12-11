@@ -1,6 +1,7 @@
 package com.hybrid.app.network
 
 import com.hybrid.app.models.Credentials
+import com.hybrid.app.security.CredentialStore
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import okhttp3.Request
@@ -20,15 +21,6 @@ internal val apiJson = Json { ignoreUnknownKeys = true }
 
 internal object ApiTransport {
 
-    /**
-     * Contrôle des identifiants : GET <base>/login?__ac_name=…&__ac_password=…
-     *
-     * Volontairement SANS en-tête Authorization : ici ce sont les paramètres
-     * d'URL qui portent les identifiants. Mélanger les deux mécanismes
-     * empêcherait de savoir lequel a authentifié l'utilisateur.
-     *
-     * C'est le seul endroit du projet qui connaisse __ac_name et __ac_password.
-     */
     fun <T> login(
         credentials: Credentials,
         parse: (String) -> T
@@ -44,19 +36,17 @@ internal object ApiTransport {
         return execute(Request.Builder().url(url).build(), parse)
     }
 
-    /**
-     * GET authentifié en Basic Auth, pour toutes les requêtes de données.
-     * Le chemin est relatif à la racine de l'API, sans barre oblique
-     * initiale : "users/current", "analysisrequest".
-     */
     fun <T> get(
         path: String,
-        credentials: Credentials,
+        params: Map<String, String> = emptyMap(),
         parse: (String) -> T
     ): ApiResult<T> {
+        val credentials = CredentialStore.read() ?: return ApiResult.Unauthorized
+
         val url = ApiConfig.baseUrl(credentials)
             ?.newBuilder()
             ?.addPathSegments(path.trim('/'))
+            ?.apply { params.forEach { (name, value) -> addQueryParameter(name, value) } }
             ?.build()
             ?: return ApiResult.InvalidUrl
 

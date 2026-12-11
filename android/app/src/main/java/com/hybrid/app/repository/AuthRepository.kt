@@ -16,15 +16,15 @@ object AuthRepository {
         val loginResult = ApiClient.login(credentials)
         if (loginResult !is ApiResult.Ok) return loginResult.toLoginFailure()
 
-        // Un 200 ne suffit pas : le serveur peut répondre authenticated: false
+        // Un 200 ne suffit pas: le serveur peut répondre authenticated: false
         if (!loginResult.value) return LoginResult.InvalidCredentials
+        CredentialStore.save(credentials)
 
         // 2. Profil de l'utilisateur, cette fois en Basic Auth
-        val userResult = ApiClient.currentUser(credentials)
+        val userResult = ApiClient.currentUser()
         if (userResult !is ApiResult.Ok) return userResult.toLoginFailure()
 
         // 3. On n'enregistre qu'après un succès complet, jamais avant
-        CredentialStore.save(credentials)
         SettingsStore.saveProfile(userResult.value)
         SettingsStore.lastLoginAt = Clock.System.now().toString()
 
@@ -44,7 +44,7 @@ object AuthRepository {
 
     fun logout() {
         CredentialStore.clear()
-        SettingsStore.clearProfile()
+        SettingsStore.clear()
     }
 }
 
