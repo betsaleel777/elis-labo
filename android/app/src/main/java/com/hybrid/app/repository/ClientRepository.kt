@@ -14,11 +14,6 @@ import io.github.kormium.transaction
 object ClientRepository {
     /**
      * Télécharge la liste des clients, la recopie en local, puis rend la copie locale.
-     *
-     * L'échec reste un ApiResult : c'est au plugin, seule frontière avec le JS,
-     * de le traduire en code. Les branches sont écrites une à une parce qu'un
-     * `else -> result` ne compile pas — le compilateur garde alors le type
-     * ApiResult<List<ClientServer>>, sans le ramener à ApiResult<Nothing>.
      */
     fun fetchList(): ApiResult<List<ClientLocal>> =
         when (val result = ApiClient.getClientSelectList()) {

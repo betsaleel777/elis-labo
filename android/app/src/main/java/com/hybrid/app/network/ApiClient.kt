@@ -1,7 +1,14 @@
 package com.hybrid.app.network
 
 import com.hybrid.app.models.ClientServer
+import com.hybrid.app.models.ContactLocal
+import com.hybrid.app.models.ContactServer
 import com.hybrid.app.models.Credentials
+import com.hybrid.app.models.SampleConditionServer
+import com.hybrid.app.models.SamplePreservationServer
+import com.hybrid.app.models.SampleTypeServer
+import com.hybrid.app.models.SamplingDeviationServer
+import com.hybrid.app.models.StorageLocationServer
 import com.hybrid.app.models.SenaiteResponse
 import com.hybrid.app.models.UserProfile
 import kotlinx.serialization.SerializationException
@@ -45,16 +52,68 @@ object ApiClient {
         }
 
     /**
-     * GET <base>/clients?complete=true&limit=1000 — la liste pour le menu déroulant.
+     * GET <base>/Client?complete=true&limit=1000 — la liste pour le menu déroulant.
+     *
+     * « Client » au singulier et avec une majuscule : senaite.jsonapi route par
+     * portal_type, pas par un nom de collection. « clients » rend un 404.
      *
      * `limit` est explicite : senaite.jsonapi pagine par défaut, et une liste
      * tronquée n'apparaîtrait sous la forme d'aucune erreur.
      */
     fun getClientSelectList(): ApiResult<List<ClientServer>> =
         ApiTransport.get(
-            path = "clients",
+            path = "Client",
             params = mapOf("complete" to "true", "limit" to "1000"),
         ) { body ->
             apiJson.decodeFromString<SenaiteResponse<ClientServer>>(body).items
         }
+
+    fun getContactSelectList(): ApiResult<List<ContactServer>> =
+        ApiTransport.get(
+            path = "Contact",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+            body -> apiJson.decodeFromString<SenaiteResponse<ContactServer>>(body).items
+        }
+
+    fun getSampleTypeSelectList(): ApiResult<List<SampleTypeServer>> =
+        ApiTransport.get(
+            path = "SampleType",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<SampleTypeServer>>(body).items
+        }
+
+    fun getSamplePreservationSelectList(): ApiResult<List<SamplePreservationServer>> =
+        ApiTransport.get(
+            path = "SamplePreservation",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<SamplePreservationServer>>(body).items
+        }
+
+    fun getStorageLocationSelectList(): ApiResult<List<StorageLocationServer>> =
+        ApiTransport.get(
+            path = "StorageLocation",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<StorageLocationServer>>(body).items
+        }
+
+    fun getSampleConditionSelectList(): ApiResult<List<SampleConditionServer>> =
+        ApiTransport.get(
+            path = "SampleCondition",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<SampleConditionServer>>(body).items
+        }
+
+    fun getSamplingDeviationSelectList(): ApiResult<List<SamplingDeviationServer>> =
+        ApiTransport.get(
+            path = "SamplingDeviation",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<SamplingDeviationServer>>(body).items
+        }
+
 }

@@ -1,3 +1,5 @@
+import type { SelectListPlugin } from '~/types/api'
+
 interface Client {
   id: number
   uid: string
@@ -5,17 +7,6 @@ interface Client {
   email: string | null
 }
 
-/** Codes portés par `err.code` quand un appel est rejeté (voir ClientPlugin.kt). */
-type ClientErrorCode =
-  | 'OFFLINE'
-  | 'UNAUTHORIZED'
-  | 'INVALID_URL'
-  | 'INVALID_RESPONSE'
-  | 'SERVER_ERROR'
+type ClientPlugin = SelectListPlugin<Client>
 
-interface ClientPlugin {
-  fetchList(): Promise<{ items: Client[] }>
-  getSelectList(): Promise<{ items: Client[] }>
-}
-
-export type { Client, ClientErrorCode, ClientPlugin }
+export type { Client, ClientPlugin }

@@ -24,8 +24,8 @@ data class ClientServer(
 class ClientEntity: Entity() {
     var id by ClientTable.id
     var uid by ClientTable.uid
-    var title by ClientTable.title
     var email by ClientTable.email
+    var title by ClientTable.title
 }
 
 object ClientTable: Table<App, ClientEntity>("clients", ::ClientEntity) {

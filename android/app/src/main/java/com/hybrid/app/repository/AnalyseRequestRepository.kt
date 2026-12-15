@@ -33,8 +33,11 @@ object AnalyseRequestRepository {
 
             // Étape 2 : Prélèvement et conservation
             dateSampled = input.dateSampled
+            sampleTypeUid = input.sampleTypeUid
+            sampleTypeLabel = input.sampleTypeLabel
             samplePointUid = input.samplePointUid
             samplePointLabel = input.samplePointLabel
+            samplingDeviationUid = input.samplingDeviationUid
             environmentalConditions = input.environmentalConditions
             sampleConditionUid = input.sampleConditionUid
             containerUid = input.containerUid

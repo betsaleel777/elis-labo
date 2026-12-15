@@ -7,8 +7,6 @@ const { profile, logout } = useAuthState()
 const ionRouter = useIonRouter()
 const toast = useToast()
 
-// Le contenu du popover est téléporté au niveau de <body>, hors de l'ion-router-outlet :
-// sans fermeture explicite il reste suspendu au-dessus de la page suivante.
 const open = ref(false)
 
 const loggingOut = ref(false)

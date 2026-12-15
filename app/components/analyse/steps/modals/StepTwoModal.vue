@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm';
+import { useSampleConditions } from '~/composables/useSampleConditions';
+import { useSamplePreservations } from '~/composables/useSamplePreservations';
+import { useSampleTypes } from '~/composables/useSampleTypes';
+import { useSamplingDeviations } from '~/composables/useSamplingDeviations';
+import { useStorageLocations } from '~/composables/useStorageLocations';
 
-defineProps<{ isOpen?: boolean }>()
+const props = defineProps<{ isOpen?: boolean }>()
 
 const emit = defineEmits<{
   dismiss: []
@@ -23,16 +28,39 @@ const onNext = async () => {
   if (await form.value?.validate({ silent: true })) emit('validate')
 }
 
-const samplePoints = [{ label: 'Point de prélèvement A', value: 'point-a' }, { label: 'Point de prélèvement B', value: 'point-b' }]
-const sampleConditions = [{ label: 'Bon état', value: 'bon-etat' }, { label: 'Dégradé', value: 'degrade' }, { label: 'Congelé', value: 'congele' }]
-const containers = [{ label: 'Flacon 100 ml', value: 'flacon-100' }, { label: 'Flacon 500 ml', value: 'flacon-500' }, { label: 'Sachet stérile', value: 'sachet-sterile' }]
-const preservations = [{ label: 'Aucune', value: 'aucune' }, { label: 'Réfrigération 4 °C', value: 'refrigeration' }, { label: 'Congélation -20 °C', value: 'congelation' }]
-const storagePersons = [{ label: 'Technicien A', value: 'tech-a' }, { label: 'Technicien B', value: 'tech-b' }]
-const storageLocations = [{ label: 'Chambre froide 1', value: 'chambre-1' }, { label: 'Chambre froide 2', value: 'chambre-2' }, { label: 'Étagère A', value: 'etagere-a' }]
+const { getList: getListSampleType } = useSampleTypes()
+const { getList: getListPreservation } = useSamplePreservations()
+const { getList: getListStorageLocation } = useStorageLocations()
+const { getList: getListSampleCondition } = useSampleConditions()
+const { getList: getListSamplingDeviation } = useSamplingDeviations()
 
+const sampleTypes = computed(() => getListSampleType.data.value.map(t => ({ label: t.title, value: t.uid })))
+const preservations = computed(() => getListPreservation.data.value.map(p => ({ label: p.title, value: p.uid })))
+const storageLocations = computed(() => getListStorageLocation.data.value.map(l => ({ label: l.title, value: l.uid })))
+const sampleConditions = computed(() => getListSampleCondition.data.value.map(c => ({ label: c.title, value: c.uid })))
+const samplingDeviations = computed(() => getListSamplingDeviation.data.value.map(d => ({ label: d.title, value: d.uid })))
+const samplePoints = [{ label: 'Point de prélèvement A', value: 'point-a' }, { label: 'Point de prélèvement B', value: 'point-b' }]
+const containers = [{ label: 'Flacon 100 ml', value: 'flacon-100' }, { label: 'Flacon 500 ml', value: 'flacon-500' }, { label: 'Sachet stérile', value: 'sachet-sterile' }]
+const storagePersons = [{ label: 'Technicien A', value: 'tech-a' }, { label: 'Technicien B', value: 'tech-b' }]
+
+watch(() => state.value.sampleTypeUid, uid => state.value.sampleTypeLabel = sampleTypes.value.find(t => t.value === uid)?.label)
 watch(() => state.value.samplePointUid, uid => state.value.samplePointLabel = samplePoints.find(p => p.value === uid)?.label)
 
-const hasPreservation = computed(() => !!state.value.preservationUid && state.value.preservationUid !== 'aucune')
+// La modale reste montée : on relit à l'ouverture, ce qui prend en compte un
+// téléchargement survenu entre-temps. C'est une lecture SQLite, immédiate.
+watch(() => props.isOpen, open => {
+  if (open) {
+    getListSampleType.execute()
+    getListPreservation.execute()
+    getListStorageLocation.execute()
+    getListSampleCondition.execute()
+    getListSamplingDeviation.execute()
+  }
+})
+
+// Les préservations viennent maintenant du labo : il n'y a plus d'entrée « Aucune »,
+// l'absence de préservation s'exprime par un menu laissé vide.
+const hasPreservation = computed(() => !!state.value.preservationUid)
 
 // Une date masquée ne doit pas être enregistrée.
 watch(hasPreservation, visible => {
@@ -61,8 +89,17 @@ watch(hasPreservation, visible => {
           <UInput v-model="state.dateSampled" type="date" class="w-full" />
         </UFormField>
 
+        <UFormField name="sampleTypeUid" label="Sample Type" required description="Nature de l'échantillon prélevé.">
+          <USelectMenu :portal="false" v-model="state.sampleTypeUid" value-key="value" :items="sampleTypes" placeholder="Choisir un type" class="w-full" />
+        </UFormField>
+
         <UFormField name="samplePointUid" label="Sample Point" description="Lieu où l'échantillon a été prélevé.">
           <USelectMenu :portal="false" v-model="state.samplePointUid" value-key="value" :items="samplePoints" placeholder="Choisir un point" class="w-full" />
+        </UFormField>
+
+        <UFormField name="samplingDeviationUid" label="Sampling Deviation"
+          description="Écart constaté par rapport au protocole de prélèvement.">
+          <USelectMenu :portal="false" v-model="state.samplingDeviationUid" value-key="value" :items="samplingDeviations" placeholder="Choisir un écart" class="w-full" />
         </UFormField>
 
         <UFormField name="environmentalConditions" label="Conditions environnementales"

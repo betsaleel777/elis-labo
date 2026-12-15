@@ -27,8 +27,11 @@ data class AnalyseRequest(
     val primarySampleUid: String?,
     val composed: Boolean,
     val dateSampled: LocalDate,
+    val sampleTypeUid: String,
+    val sampleTypeLabel: String?,
     val samplePointUid: String?,
     val samplePointLabel: String?,
+    val samplingDeviationUid: String?,
     val environmentalConditions: String?,
     val sampleConditionUid: String?,
     val containerUid: String?,
@@ -69,8 +72,11 @@ data class AnalyseRequestInput(
     val primarySampleUid: String? = null,
     val composed: Boolean = false,
     val dateSampled: LocalDate,
+    val sampleTypeUid: String,
+    val sampleTypeLabel: String? = null,
     val samplePointUid: String? = null,
     val samplePointLabel: String? = null,
+    val samplingDeviationUid: String? = null,
     val environmentalConditions: String? = null,
     val sampleConditionUid: String? = null,
     val containerUid: String? = null,
@@ -108,8 +114,11 @@ class AnalyseRequestEntity : Entity() {
 
     // Étape 2 : Prélèvement et conservation
     var dateSampled by AnalyseRequestTable.dateSampled
+    var sampleTypeUid by AnalyseRequestTable.sampleTypeUid
+    var sampleTypeLabel by AnalyseRequestTable.sampleTypeLabel
     var samplePointUid by AnalyseRequestTable.samplePointUid
     var samplePointLabel by AnalyseRequestTable.samplePointLabel
+    var samplingDeviationUid by AnalyseRequestTable.samplingDeviationUid
     var environmentalConditions by AnalyseRequestTable.environmentalConditions
     var sampleConditionUid by AnalyseRequestTable.sampleConditionUid
     var containerUid by AnalyseRequestTable.containerUid
@@ -156,8 +165,11 @@ object AnalyseRequestTable : Table<App, AnalyseRequestEntity>("analyse_requests"
     val composed by Column.Boolean()
 
     val dateSampled by Column.LocalDate()
+    val sampleTypeUid by Column.Text()
+    val sampleTypeLabel by Column.Text().nullable()
     val samplePointUid by Column.Text().nullable()
     val samplePointLabel by Column.Text().nullable()
+    val samplingDeviationUid by Column.Text().nullable()
     val environmentalConditions by Column.Text().nullable()
     val sampleConditionUid by Column.Text().nullable()
     val containerUid by Column.Text().nullable()
@@ -200,8 +212,11 @@ fun AnalyseRequestEntity.toAnalyseRequest() = AnalyseRequest(
     primarySampleUid = primarySampleUid,
     composed = composed,
     dateSampled = dateSampled,
+    sampleTypeUid = sampleTypeUid,
+    sampleTypeLabel = sampleTypeLabel,
     samplePointUid = samplePointUid,
     samplePointLabel = samplePointLabel,
+    samplingDeviationUid = samplingDeviationUid,
     environmentalConditions = environmentalConditions,
     sampleConditionUid = sampleConditionUid,
     containerUid = containerUid,

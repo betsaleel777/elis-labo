@@ -47,8 +47,13 @@ const stepTwoSchema = v.object({
     v.nonEmpty('La date de prélèvement est obligatoire.'),
     v.isoDate('Date invalide (attendu AAAA-MM-JJ).'),
   ),
+  // SENAITE exige SampleType à la création : c'est lui qui détermine les
+  // analyses applicables, les contenants et les délais de conservation.
+  sampleTypeUid: v.pipe(v.string(), v.nonEmpty('Le type d\'échantillon est obligatoire.')),
+  sampleTypeLabel: nullableText,
   samplePointUid: nullableText,
   samplePointLabel: nullableText,
+  samplingDeviationUid: nullableText,
   environmentalConditions: nullableText,
   sampleConditionUid: nullableText,
   containerUid: nullableText,
@@ -119,8 +124,11 @@ const createInitialState = (): AnalyseRequestFormState => ({
   composed: false,
 
   dateSampled: '',
+  sampleTypeUid: '',
+  sampleTypeLabel: undefined,
   samplePointUid: undefined,
   samplePointLabel: undefined,
+  samplingDeviationUid: undefined,
   environmentalConditions: undefined,
   sampleConditionUid: undefined,
   containerUid: undefined,

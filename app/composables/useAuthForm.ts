@@ -2,7 +2,6 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 import * as v from 'valibot'
 import { AuthNative } from '~/native'
 import { useAuthState } from '~/composables/useAuthState'
-import { fetchClients } from '~/composables/useClients'
 import { loginErrorMessage } from '~/utils/auth'
 
 const authSchema = v.object({
@@ -36,22 +35,6 @@ export const useAuthForm = () => {
         title: 'Connexion réussie',
         color: 'success',
       })
-
-      try {
-        const { error } = await fetchClients()
-        if (error) {
-          toast.add({
-            title: 'Données non téléchargées',
-            description: error === 'OFFLINE'
-              ? 'Vous pourrez les récupérer depuis « Mettre à jour les données ».'
-              : undefined,
-            color: 'warning',
-          })
-        }
-      } catch {
-        toast.add({ title: 'Données non téléchargées', color: 'warning' })
-      }
-
       reset()
       ionRouter.push('/')
     } catch (error) {

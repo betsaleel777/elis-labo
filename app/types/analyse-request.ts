@@ -13,8 +13,11 @@ interface AnalyseRequest {
   primarySampleUid: string | null
   composed: boolean
   dateSampled: string              // 'YYYY-MM-DD'
+  sampleTypeUid: string
+  sampleTypeLabel: string | null
   samplePointUid: string | null
   samplePointLabel: string | null
+  samplingDeviationUid: string | null
   environmentalConditions: string | null
   sampleConditionUid: string | null
   containerUid: string | null
@@ -46,7 +49,7 @@ interface AnalyseRequestPlugin {
   create(input: AnalyseRequestInput): Promise<AnalyseRequest>
 }
 
-type RequiredInput = 'clientUid' | 'contactUid' | 'dateSampled'
+type RequiredInput = 'clientUid' | 'contactUid' | 'dateSampled' | 'sampleTypeUid'
 type LocalOnly = 'id' | 'status' | 'remoteUid' | 'syncError' | 'createdAt' | 'updatedAt'
 
 type AnalyseRequestInput = Pick<AnalyseRequest, RequiredInput> & Partial<Omit<AnalyseRequest, RequiredInput | LocalOnly>>

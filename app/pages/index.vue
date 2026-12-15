@@ -1,5 +1,25 @@
 <script lang="ts" setup>
+import { useInitialData } from '~/composables/useInitialData'
 const ionRouter = useIonRouter()
+const toast = useToast()
+const { fetchAll } = useInitialData()
+
+const downloading = ref(false)
+onMounted(async () => {
+  downloading.value = true
+  try {
+    const messages = await fetchAll()
+    if (messages.length > 0) {
+      toast.add({
+        title: 'Données non téléchargées',
+        description: messages.join(', '),
+        color: 'warning',
+      })
+    }
+  } finally {
+    downloading.value = false
+  }
+})
 </script>
 <template>
   <ion-page>
@@ -22,18 +42,15 @@ const ionRouter = useIonRouter()
     <ion-content class="ion-padding">
       <analyse-request-list />
     </ion-content>
+
+    <ion-loading :is-open="downloading" message="Téléchargement des données…" />
+
     <ion-footer>
       <div class="flex flex-col gap-2 border-t border-default bg-default p-4
                   pb-[calc(1rem+var(--ion-safe-area-bottom,0px))]">
         <UButton color="primary" block label="Nouvelle demande" @click="ionRouter.push('/create')">
           <template #leading>
             <ion-icon :icon="ioniconsAddSharp" class="text-lg" />
-          </template>
-        </UButton>
-        <UButton variant="ghost" color="neutral" block label="Se connecter"
-          @click="ionRouter.push('/login')">
-          <template #leading>
-            <ion-icon :icon="ioniconsLogInSharp" class="text-lg" />
           </template>
         </UButton>
       </div>

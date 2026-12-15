@@ -1,4 +1,4 @@
-CREATE TABLE analyse_requests (
+CREATE TABLE IF NOT EXISTS analyse_requests (
     id                      integer primary key,
 
     -- Étape 1 : Client et échantillon

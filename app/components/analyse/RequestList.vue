@@ -11,8 +11,9 @@ const analyses: Analyse[] = [
 
 <template>
   <u-page-list class="flex flex-col gap-2">
-    <UPageCard v-for="analyse in analyses" :key="analyse.id" variant="naked" :ui="{
-      container: 'p-0 sm:p-0 lg:p-0',
+    <UPageCard v-for="analyse in analyses" :key="analyse.id" variant="soft" :ui="{
+      root: 'rounded-2xl transition-colors active:bg-elevated',
+      container: 'p-4 sm:p-4 lg:p-4',
       wrapper: 'min-w-0 flex-1',
       title: 'truncate'
     }">

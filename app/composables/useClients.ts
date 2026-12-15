@@ -1,10 +1,8 @@
 import { ClientNative } from '~/native'
 import type { Client } from '~/types/client'
-import { clientErrorMessage } from '~/utils/client'
+import { errorMessage } from '~/utils/api'
 
 export function useClients() {
-  const toast = useToast()
-
   const getList = useAsyncData<Client[]>(
     'clients-local',
     async () => (await ClientNative.getSelectList()).items,
@@ -17,21 +15,12 @@ export function useClients() {
   )
 
   /**
-   * Téléchargement initial, juste après une connexion réussie.
-   *
-   * Ne rejette jamais : execute() dépose l'échec dans fetchClients.error au
-   * lieu de le relancer. Les identifiants sont déjà enregistrés et l'application
-   * reste utilisable, un échec n'est donc qu'un avertissement.
+   * Téléchargement initial, à lancer juste après une connexion réussie.
+   * @returns le message à afficher, ou null si le téléchargement a réussi.
    */
-  const fetchInitialData = async () => {
+  const fetchInitialData = async (): Promise<string | null> => {
     await fetchClients.execute()
-    if (fetchClients.error.value) {
-      toast.add({
-        title: 'Données non téléchargées',
-        description: clientErrorMessage(fetchClients.error.value),
-        color: 'warning',
-      })
-    }
+    return fetchClients.error.value ? errorMessage(fetchClients.error.value) : null
   }
 
   return {

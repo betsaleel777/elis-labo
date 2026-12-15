@@ -14,12 +14,8 @@ import org.json.JSONArray
 
 @CapacitorPlugin(name = "Client")
 class ClientPlugin: Plugin() {
-    private val json = Json { encodeDefaults = true }
 
-    /**
-     * Les deux méthodes rendent la même forme : { items: [...] }.
-     * Un échec passe par reject, jamais par le corps de la réponse.
-     */
+    private val json = Json { encodeDefaults = true }
     private fun items(clients: List<ClientLocal>) = JSObject().put(
         "items",
         JSONArray(json.encodeToString(ListSerializer(ClientLocal.serializer()), clients))
@@ -42,8 +38,6 @@ class ClientPlugin: Plugin() {
                     call.reject("Erreur serveur (${result.code})", "SERVER_ERROR")
             }
         } catch (e: Exception) {
-            // Panne locale. Le catch est obligatoire : Bridge.callPluginMethod
-            // relance toute exception en RuntimeException et fait planter l'app.
             call.reject("Impossible de récupérer la liste des clients", e)
         }
     }

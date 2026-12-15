@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm';
 import { useClients } from '~/composables/useClients';
+import { useContacts } from '~/composables/useContacts';
 
 const props = defineProps<{ isOpen?: boolean }>()
 
@@ -22,19 +23,23 @@ const onNext = async () => {
   if (await form.value?.validate({ silent: true })) emit('validate')
 }
 
-const { getList } = useClients()
+const { getList: getListClient } = useClients()
+const {getList: getListContact} = useContacts()
 
-const clients = computed(() => getList.data.value.map(c => ({ label: c.title, value: c.uid })))
-const contacts = [{ label: 'Contact principal A', value: 'contact-a' }, { label: 'Contact principal B', value: 'contact-b' }]
-const ccContacts = [{ label: 'Contact CC A', value: 'cc-a' }, { label: 'Contact CC B', value: 'cc-b' }]
+const clients = computed(() => getListClient.data.value.map(c => ({ label: c.title, value: c.uid })))
+const contacts = computed(() => getListContact.data.value.map(c => ({ label: c.title, value: c.uid })))
 const primarySamples = [{ label: 'ECH-0001', value: 'ech-0001' }, { label: 'ECH-0002', value: 'ech-0002' }]
 
-watch(() => state.value.clientUid, uid => state.value.clientLabel = clients.value.find(c => c.value === uid)?.label ?? null)
-watch(() => state.value.contactUid, uid => state.value.contactLabel = contacts.find(c => c.value === uid)?.label)
-// La modale reste montée en permanence (Card.vue ne fait que basculer is-open) :
+watch(() => state.value.clientUid, uid => state.value.clientLabel = clients.value.find(c => c.value === uid)?.label)
+watch(() => state.value.contactUid, uid => state.value.contactLabel = contacts.value.find(c => c.value === uid)?.label)
+
 // on lit donc à l'ouverture, ce qui prend en compte un téléchargement survenu
-// entre-temps. C'est une lecture SQLite, immédiate.
-watch(() => props.isOpen, open => { if (open) getList.execute() })
+watch(() => props.isOpen, open => {
+  if (open) {
+    getListClient.execute()
+    getListContact.execute()
+  }
+})
 </script>
 
 <template>
@@ -63,7 +68,7 @@ watch(() => props.isOpen, open => { if (open) getList.execute() })
         </UFormField>
 
         <UFormField name="ccContactUids" label="CC Contact" description="Contacts en copie des notifications par e-mail.">
-          <USelectMenu :portal="false" v-model="state.ccContactUids" :items="ccContacts" value-key="value" multiple placeholder="Choisir des contacts" class="w-full" />
+          <USelectMenu :portal="false" v-model="state.ccContactUids" :items="contacts" value-key="value" multiple placeholder="Choisir des contacts" class="w-full" />
         </UFormField>
 
         <UFormField name="ccEmails" label="Emails" description="Adresses e-mail supplémentaires à notifier en copie.">
