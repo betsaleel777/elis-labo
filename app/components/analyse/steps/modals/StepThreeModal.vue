@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm';
+import { useAnalysisProfiles } from '~/composables/useAnalysisProfiles';
+import { useAnalysisSpecifications } from '~/composables/useAnalysisSpecifications';
 
-defineProps<{ isOpen?: boolean }>()
+const props = defineProps<{ isOpen?: boolean }>()
 
 const emit = defineEmits<{
   dismiss: []
@@ -51,9 +53,23 @@ const labAnalyses = [
 ]
 
 const sampleTemplates = [{ label: 'Modèle eau potable', value: 'eau-potable' }, { label: 'Modèle eau usée', value: 'eau-usee' }, { label: 'Modèle alimentaire', value: 'alimentaire' }]
-const analysisProfiles = [{ label: 'Profil standard', value: 'standard' }, { label: 'Profil complet', value: 'complet' }]
-const analysisSpecifications = [{ label: 'Spécification interne', value: 'interne' }, { label: 'Spécification réglementaire', value: 'reglementaire' }]
 const publicationSpecifications = [{ label: 'Spécification de rapport A', value: 'rapport-a' }, { label: 'Spécification de rapport B', value: 'rapport-b' }]
+
+const { getList: getListAnalysisSpecification } = useAnalysisSpecifications()
+const { getList: getListAnalysisProfile } = useAnalysisProfiles()
+
+const analysisSpecifications = computed(() =>
+  getListAnalysisSpecification.data.value.map(s => ({ label: s.title, value: s.uid })))
+const analysisProfiles = computed(() =>
+  getListAnalysisProfile.data.value.map(p => ({ label: p.title, value: p.uid })))
+
+
+watch(() => props.isOpen, open => {
+  if (open) {
+    getListAnalysisSpecification.execute()
+    getListAnalysisProfile.execute()
+  }
+})
 </script>
 
 <template>
@@ -93,7 +109,7 @@ const publicationSpecifications = [{ label: 'Spécification de rapport A', value
 
         <UFormField name="publicationSpecificationUid" label="Publication Specification"
           description="Spécification d'analyse à utiliser dans le rapport de publication.">
-          <USelectMenu :portal="false" v-model="state.publicationSpecificationUid" value-key="value" :items="publicationSpecifications" placeholder="Choisir une spécification" class="w-full" />
+          <USelectMenu :portal="false" v-model="state.publicationSpecificationUid" value-key="value" :items="analysisSpecifications" placeholder="Choisir une spécification" class="w-full" />
         </UFormField>
       </UForm>
     </ion-content>

@@ -1,5 +1,8 @@
+import { useAnalysisProfiles } from '~/composables/useAnalysisProfiles'
+import { useAnalysisSpecifications } from '~/composables/useAnalysisSpecifications'
 import { useClients } from '~/composables/useClients'
 import { useContacts } from '~/composables/useContacts'
+import { useLabContacts } from '~/composables/useLabContacts'
 import { useSampleConditions } from '~/composables/useSampleConditions'
 import { useSamplePreservations } from '~/composables/useSamplePreservations'
 import { useSampleTypes } from '~/composables/useSampleTypes'
@@ -17,6 +20,9 @@ export function useInitialData() {
   const storageLocations = useStorageLocations()
   const sampleConditions = useSampleConditions()
   const samplingDeviations = useSamplingDeviations()
+  const analysisSpecifications = useAnalysisSpecifications()
+  const labContacts = useLabContacts()
+  const analysisProfiles = useAnalysisProfiles()
 
   /**
    * @returns les messages à afficher, un par domaine en échec, sans doublon.
@@ -31,6 +37,9 @@ export function useInitialData() {
       storageLocations.fetchInitialData(),
       sampleConditions.fetchInitialData(),
       samplingDeviations.fetchInitialData(),
+      analysisSpecifications.fetchInitialData(),
+      labContacts.fetchInitialData(),
+      analysisProfiles.fetchInitialData(),
     ])
 
     // le message d'erreur en evitant les repetitions

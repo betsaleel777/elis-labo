@@ -1,9 +1,12 @@
 package com.hybrid.app.network
 
+import com.hybrid.app.models.AnalysisProfileServer
+import com.hybrid.app.models.AnalysisSpecificationServer
 import com.hybrid.app.models.ClientServer
 import com.hybrid.app.models.ContactLocal
 import com.hybrid.app.models.ContactServer
 import com.hybrid.app.models.Credentials
+import com.hybrid.app.models.LabContactServer
 import com.hybrid.app.models.SampleConditionServer
 import com.hybrid.app.models.SamplePreservationServer
 import com.hybrid.app.models.SampleTypeServer
@@ -114,6 +117,37 @@ object ApiClient {
             params = mapOf("complete" to "true", "limit" to "1000")
         ) {
                 body -> apiJson.decodeFromString<SenaiteResponse<SamplingDeviationServer>>(body).items
+        }
+
+    /**
+     * Le portal_type est « AnalysisSpec », pas « AnalysisSpecification » :
+     * c'est le nom du type côté SENAITE, et lui seul route correctement.
+     */
+    fun getAnalysisSpecificationSelectList(): ApiResult<List<AnalysisSpecificationServer>> =
+        ApiTransport.get(
+            path = "AnalysisSpec",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<AnalysisSpecificationServer>>(body).items
+        }
+
+    /**
+     * Les contacts du laboratoire, distincts des « Contact » qui sont ceux des clients.
+     */
+    fun getLabContactSelectList(): ApiResult<List<LabContactServer>> =
+        ApiTransport.get(
+            path = "LabContact",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<LabContactServer>>(body).items
+        }
+
+    fun getAnalysisProfileSelectList(): ApiResult<List<AnalysisProfileServer>> =
+        ApiTransport.get(
+            path = "AnalysisProfile",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<AnalysisProfileServer>>(body).items
         }
 
 }
