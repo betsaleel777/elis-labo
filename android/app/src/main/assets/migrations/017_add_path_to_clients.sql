@@ -1,0 +1,11 @@
+-- Le chemin Plone du client, tel que renvoyé par l'API (« /JDJ/clients/client-1 »).
+--
+-- C'est le `parent_path` exigé à la création d'une AnalysisRequest : le conteneur
+-- d'une demande est le dossier du client. On le stocke plutôt que de le dériver de
+-- l'id, car le segment intermédiaire varie selon le type (setup, bika_setup, rien)
+-- et l'identifiant du site est propre à chaque instance.
+--
+-- `not null default('')` : ADD COLUMN exige une valeur par défaut pour une colonne
+-- non nulle. Sans risque ici, ClientRepository.replaceAll() vide et recharge la
+-- table au prochain téléchargement.
+ALTER TABLE clients ADD COLUMN path text not null default('');

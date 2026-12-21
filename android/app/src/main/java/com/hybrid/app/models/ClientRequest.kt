@@ -11,6 +11,7 @@ data class ClientLocal(
     val id: Long,
     val uid: String,
     val title: String,
+    val path: String,
     val email: String? = null,
 )
 
@@ -18,6 +19,7 @@ data class ClientLocal(
 data class ClientServer(
     val uid: String,
     val title: String,
+    val path: String,
     val email: String? = null,
 )
 
@@ -26,13 +28,15 @@ class ClientEntity: Entity() {
     var uid by ClientTable.uid
     var email by ClientTable.email
     var title by ClientTable.title
+    var path by ClientTable.path
 }
 
 object ClientTable: Table<App, ClientEntity>("clients", ::ClientEntity) {
     val id by Column.Long().primaryKey()
     val uid by Column.Text()
     val title by Column.Text()
+    val path by Column.Text()
     val email by Column.Text().nullable()
 }
 
-fun ClientEntity.toClientLocal() = ClientLocal(id,uid,title,email)
+fun ClientEntity.toClientLocal() = ClientLocal(id, uid, title, path, email)

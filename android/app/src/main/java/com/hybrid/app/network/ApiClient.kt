@@ -1,6 +1,8 @@
 package com.hybrid.app.network
 
 import com.hybrid.app.models.AnalysisProfileServer
+import com.hybrid.app.models.AnalysisRequestCreated
+import com.hybrid.app.models.AnalysisRequestPayload
 import com.hybrid.app.models.AnalysisServiceServer
 import com.hybrid.app.models.AnalysisSpecificationServer
 import com.hybrid.app.models.ClientServer
@@ -17,6 +19,7 @@ import com.hybrid.app.models.StorageLocationServer
 import com.hybrid.app.models.SenaiteResponse
 import com.hybrid.app.models.UserProfile
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -28,6 +31,9 @@ import kotlinx.serialization.json.booleanOrNull
  * Quand tu ajouteras les autres domaines, crée un fichier par domaine
  * (AnalyseRequestApi.kt, ReferenceApi.kt) plutôt que de faire grossir celui-ci.
  */
+/** Écriture : les champs nuls sont omis plutôt qu'envoyés à SENAITE. */
+private val writeJson = Json { explicitNulls = false }
+
 object ApiClient {
 
     /**
@@ -46,6 +52,24 @@ object ApiClient {
 
             (node["authenticated"] as? JsonPrimitive)?.booleanOrNull
                 ?: throw SerializationException("Champ 'authenticated' absent de /login")
+        }
+
+    /**
+     * POST <base>/AnalysisRequest/create — la route est `<resource>/create`, et non
+     * `create/<resource>` qui rend un 404 quel que soit le corps.
+     *
+     * `parent_path` est obligatoire : le conteneur d'une demande est le dossier du
+     * client. Sans lui, « No target container found ».
+     */
+    fun createAnalysisRequest(payload: AnalysisRequestPayload): ApiResult<AnalysisRequestCreated> =
+        ApiTransport.post(
+            path = "AnalysisRequest/create",
+            body = writeJson.encodeToString(AnalysisRequestPayload.serializer(), payload),
+        ) { body ->
+            apiJson.decodeFromString<SenaiteResponse<AnalysisRequestCreated>>(body)
+                .items
+                .firstOrNull()
+                ?: throw SerializationException("Création sans demande en retour")
         }
 
     fun currentUser(): ApiResult<UserProfile> =

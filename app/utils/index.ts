@@ -40,4 +40,11 @@ const statusColor = {
   'en vérification': 'warning'
 } as const
 
-export { statusConfig, statusColor }
+/** Rendu du `status` de synchronisation renvoyé par Kotlin. */
+const syncStatusBadge = {
+  PENDING: { label: 'En attente', color: 'warning' },
+  SYNCED: { label: 'Envoyée', color: 'success' },
+  FAIL: { label: 'Échec', color: 'error' }
+} as const
+
+export { statusConfig, statusColor, syncStatusBadge }

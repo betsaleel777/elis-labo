@@ -7,16 +7,45 @@ import com.hybrid.app.models.AnalyseRequestInput
 import com.hybrid.app.models.AnalyseRequestTable
 import com.hybrid.app.models.SyncStatus
 import com.hybrid.app.models.toAnalyseRequest
+import com.hybrid.app.models.toPayload
+import com.hybrid.app.network.ApiClient
+import com.hybrid.app.network.ApiResult
+import com.hybrid.app.network.isOnline
 import io.github.kormium.autocommit
+import io.github.kormium.eq
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.Json
 import kotlin.time.Clock
 
-object AnalyseRequestRepository {
-    fun all(): List<AnalyseRequest> = db.autocommit {  AnalyseRequestTable.find {}.map{it.toAnalyseRequest()} }
+/** Issue d'un envoi, pour le compte rendu rendu au web. */
+sealed interface SyncOutcome {
+    data class Sent(val remoteUid: String, val remoteId: String) : SyncOutcome
+    /** Rien envoyé, la ligne reste en attente : hors ligne, erreur serveur, session expirée. */
+    data class Postponed(val reason: String) : SyncOutcome
+    /** Refus définitif : la ligne passe en échec, l'utilisateur doit corriger. */
+    data class Failed(val reason: String) : SyncOutcome
+    data object NotFound : SyncOutcome
+}
 
-    fun create(input: AnalyseRequestInput): AnalyseRequest  = db.autocommit {
+object AnalyseRequestRepository {
+
+    private val pendingStatus = SyncStatus.PENDING.name.lowercase()
+
+    fun all(): List<AnalyseRequest> =
+        db.autocommit { AnalyseRequestTable.find {}.map { it.toAnalyseRequest() } }
+
+    fun byId(id: Long): AnalyseRequest? =
+        db.autocommit { AnalyseRequestTable.findOne { where { AnalyseRequestTable.id eq id } } }
+            ?.toAnalyseRequest()
+
+    fun pending(): List<AnalyseRequest> = db.autocommit {
+        AnalyseRequestTable
+            .find { where { AnalyseRequestTable.status eq pendingStatus } }
+            .map { it.toAnalyseRequest() }
+    }
+
+    fun create(input: AnalyseRequestInput): AnalyseRequest = db.autocommit {
         val now = Clock.System.now().toLocalDateTime(TimeZone.UTC)
         AnalyseRequestTable.insert(AnalyseRequestEntity().apply {
             // Étape 1 : Client et échantillon
@@ -63,11 +92,73 @@ object AnalyseRequestRepository {
             internalUse = input.internalUse
 
             // Métadonnées locales (jamais fournies par le JS)
-            status = SyncStatus.PENDING.toString()
+            // Minuscules, comme le défaut SQL : la file se lit par `status eq "pending"`,
+            // et une casse divergente la rendrait invisible.
+            status = pendingStatus
             remoteUid = null
             syncError = null
             createdAt = now
             updatedAt = now
-        }).toAnalyseRequest()
+        }, returning = true).toAnalyseRequest()
+    }
+
+    /**
+     * Envoie une demande en attente. Ne fait rien si le réseau est absent : la ligne
+     * reste en attente et sera reprise au prochain appel.
+     */
+    fun sync(id: Long): SyncOutcome {
+        if (!isOnline()) return SyncOutcome.Postponed("Aucune connexion réseau")
+
+        val request = byId(id) ?: return SyncOutcome.NotFound
+        if (request.status != SyncStatus.PENDING) {
+            return SyncOutcome.Postponed("Demande déjà traitée")
+        }
+
+        val client = ClientRepository.byUid(request.clientUid)
+            ?: return SyncOutcome.Failed("Client introuvable en local : relancer la mise à jour des données")
+
+        return when (val result = ApiClient.createAnalysisRequest(request.toPayload(client.path))) {
+            is ApiResult.Ok -> {
+                markSynced(id, result.value.uid)
+                SyncOutcome.Sent(result.value.uid, result.value.id)
+            }
+            // Transitoires : la ligne reste en attente, rien n'est marqué.
+            ApiResult.Offline -> SyncOutcome.Postponed("Aucune connexion réseau")
+            ApiResult.Unauthorized -> SyncOutcome.Postponed("Session expirée, se reconnecter")
+            is ApiResult.ServerError -> SyncOutcome.Postponed("Erreur serveur (${result.code})")
+            // Définitifs : le corps posté ne convient pas, un renvoi n'y changerait rien.
+            ApiResult.InvalidUrl -> markFailed(id, "Adresse du serveur invalide")
+            ApiResult.InvalidResponse -> markFailed(id, "Réponse inattendue du serveur")
+        }
+    }
+
+    /** Envoie toutes les demandes en attente, dans l'ordre de création. */
+    fun syncAll(): List<Pair<Long, SyncOutcome>> {
+        if (!isOnline()) return emptyList()
+        return pending().sortedBy { it.createdAt }.map { it.id to sync(it.id) }
+    }
+
+    private fun markSynced(id: Long, uid: String) = db.autocommit {
+        AnalyseRequestTable.update(
+            AnalyseRequestEntity().apply {
+                status = SyncStatus.SYNCED.name.lowercase()
+                remoteUid = uid
+                syncError = null
+                updatedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
+            }
+        ) { where { AnalyseRequestTable.id eq id } }
+    }
+
+    private fun markFailed(id: Long, reason: String): SyncOutcome {
+        db.autocommit {
+            AnalyseRequestTable.update(
+                AnalyseRequestEntity().apply {
+                    status = SyncStatus.FAIL.name.lowercase()
+                    syncError = reason
+                    updatedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
+                }
+            ) { where { AnalyseRequestTable.id eq id } }
+        }
+        return SyncOutcome.Failed(reason)
     }
 }

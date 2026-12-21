@@ -9,6 +9,7 @@ import com.hybrid.app.models.toClientLocal
 import com.hybrid.app.network.ApiClient
 import com.hybrid.app.network.ApiResult
 import io.github.kormium.autocommit
+import io.github.kormium.eq
 import io.github.kormium.transaction
 
 object ClientRepository {
@@ -31,6 +32,11 @@ object ClientRepository {
     /** Lecture locale seule, sans réseau. */
     fun selectList(): List<ClientLocal> = db.autocommit { ClientTable.find {}.map { it.toClientLocal() } }
 
+    /** Un client par son UID, pour en lire le `path` ou tout autre champ. */
+    fun byUid(uid: String): ClientLocal? =
+        db.autocommit { ClientTable.findOne { where { ClientTable.uid eq uid } } }
+            ?.toClientLocal()
+
     /** Rafraîchissement complet : le serveur est la seule source de vérité. */
     private fun replaceAll(clients: List<ClientServer>) = db.transaction {
         ClientTable.deleteWhere {}
@@ -39,6 +45,7 @@ object ClientRepository {
                 ClientEntity().apply {
                     uid = client.uid
                     title = client.title
+                    path = client.path
                     email = client.email
                 }
             }

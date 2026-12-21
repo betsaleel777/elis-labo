@@ -151,52 +151,58 @@ class AnalyseRequestEntity : Entity() {
     var updatedAt by AnalyseRequestTable.updatedAt
 }
 
+/**
+ * Les noms SQL sont donnés explicitement : sans eux kormium prend le nom de la
+ * propriété, et la table est en snake_case (« table analyse_requests has no column
+ * named clientUid »). Les tables de référence s'en passent parce que leurs colonnes
+ * sont des mots simples, identiques dans les deux conventions.
+ */
 object AnalyseRequestTable : Table<App, AnalyseRequestEntity>("analyse_requests", ::AnalyseRequestEntity) {
-    val id by Column.Long().primaryKey()
-    val clientUid by Column.Text()
-    val clientLabel by Column.Text().nullable()
-    val contactUid by Column.Text()
-    val contactLabel by Column.Text().nullable()
-    val ccContactUids by Column.Text()                      // JSON
-    val ccEmails by Column.Text().nullable()
-    val numberOfSamples by Column.Int()
-    val clientSampleId by Column.Text().nullable()
-    val primarySampleUid by Column.Text().nullable()
-    val composed by Column.Boolean()
+    val id by Column.Long("id").primaryKey()
+    val clientUid by Column.Text("client_uid")
+    val clientLabel by Column.Text("client_label").nullable()
+    val contactUid by Column.Text("contact_uid")
+    val contactLabel by Column.Text("contact_label").nullable()
+    val ccContactUids by Column.Text("cc_contact_uids")                      // JSON
+    val ccEmails by Column.Text("cc_emails").nullable()
+    val numberOfSamples by Column.Int("number_of_samples")
+    val clientSampleId by Column.Text("client_sample_id").nullable()
+    val primarySampleUid by Column.Text("primary_sample_uid").nullable()
+    val composed by Column.Boolean("composed")
 
-    val dateSampled by Column.LocalDate()
-    val sampleTypeUid by Column.Text()
-    val sampleTypeLabel by Column.Text().nullable()
-    val samplePointUid by Column.Text().nullable()
-    val samplePointLabel by Column.Text().nullable()
-    val samplingDeviationUid by Column.Text().nullable()
-    val environmentalConditions by Column.Text().nullable()
-    val sampleConditionUid by Column.Text().nullable()
-    val containerUid by Column.Text().nullable()
-    val preservationUid by Column.Text().nullable()
-    val preservationDate by Column.LocalDate().nullable()
-    val storedByUid by Column.Text().nullable()
-    val storageLocationUid by Column.Text().nullable()
+    val dateSampled by Column.LocalDate("date_sampled")
+    val sampleTypeUid by Column.Text("sample_type_uid")
+    val sampleTypeLabel by Column.Text("sample_type_label").nullable()
+    val samplePointUid by Column.Text("sample_point_uid").nullable()
+    val samplePointLabel by Column.Text("sample_point_label").nullable()
+    val samplingDeviationUid by Column.Text("sampling_deviation_uid").nullable()
+    val environmentalConditions by Column.Text("environmental_conditions").nullable()
+    val sampleConditionUid by Column.Text("sample_condition_uid").nullable()
+    val containerUid by Column.Text("container_uid").nullable()
+    val preservationUid by Column.Text("preservation_uid").nullable()
+    val preservationDate by Column.LocalDate("preservation_date").nullable()
+    val storedByUid by Column.Text("stored_by_uid").nullable()
+    val storageLocationUid by Column.Text("storage_location_uid").nullable()
 
-    val analysisServiceUids by Column.Text()                // JSON
-    val sampleTemplateUid by Column.Text().nullable()
-    val analysisProfileUids by Column.Text()                // JSON
-    val analysisSpecificationUid by Column.Text().nullable()
-    val publicationSpecificationUid by Column.Text().nullable()
+    val analysisServiceUids by Column.Text("analysis_service_uids")          // JSON
+    val sampleTemplateUid by Column.Text("sample_template_uid").nullable()
+    val analysisProfileUids by Column.Text("analysis_profile_uids")          // JSON
+    val analysisSpecificationUid by Column.Text("analysis_specification_uid").nullable()
+    val publicationSpecificationUid by Column.Text("publication_specification_uid").nullable()
 
-    val clientOrderNumber by Column.Text().nullable()
-    val clientReference by Column.Text().nullable()
-    val priority by Column.Int()
-    val excludeFromInvoice by Column.Boolean()
-    val batchSubGroupUid by Column.Text().nullable()
-    val remarks by Column.Text().nullable()
-    val internalUse by Column.Boolean()
+    val clientOrderNumber by Column.Text("client_order_number").nullable()
+    val clientReference by Column.Text("client_reference").nullable()
+    val priority by Column.Int("priority")
+    val excludeFromInvoice by Column.Boolean("exclude_from_invoice")
+    val batchSubGroupUid by Column.Text("batch_sub_group_uid").nullable()
+    val remarks by Column.Text("remarks").nullable()
+    val internalUse by Column.Boolean("internal_use")
 
-    val status by Column.Text()
-    val remoteUid by Column.Text().nullable()
-    val syncError by Column.Text().nullable()
-    val createdAt by Column.LocalDateTime()
-    val updatedAt by Column.LocalDateTime()
+    val status by Column.Text("status")
+    val remoteUid by Column.Text("remote_uid").nullable()
+    val syncError by Column.Text("sync_error").nullable()
+    val createdAt by Column.LocalDateTime("created_at")
+    val updatedAt by Column.LocalDateTime("updated_at")
 }
 
 fun AnalyseRequestEntity.toAnalyseRequest() = AnalyseRequest(

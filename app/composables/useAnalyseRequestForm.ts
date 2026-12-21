@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import type { AnalyseRequest } from '~/types/analyse-request'
 
 const nullableText = v.pipe(
   v.optional(v.string(), ''),
@@ -153,13 +154,23 @@ const createInitialState = (): AnalyseRequestFormState => ({
 })
 
 export const useAnalyseRequestForm = () => {
+  const { create } = useAnalyseRequest()
   const state = useState<AnalyseRequestFormState>('analyse-request-form', createInitialState)
   const reset = () => state.value = createInitialState()
   const isStepValid = (schema: v.GenericSchema) => v.is(schema, state.value)
+
+  /**
+   * Seul chemin d'envoi vers Kotlin : `state` porte le type d'entrée du schéma, donc
+   * des chaînes vides. `v.parse` applique les `transform` et rend les `null` attendus.
+   */
+  const submit = async (): Promise<AnalyseRequest> =>
+    await create(v.parse(analyseRequestSchema, state.value))
+
   return {
     state,
     reset,
     isStepValid,
+    submit,
     stepOneSchema,
     stepTwoSchema,
     stepThreeSchema,

@@ -4,7 +4,9 @@ import com.hybrid.app.models.Credentials
 import com.hybrid.app.security.CredentialStore
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 
 sealed interface ApiResult<out T> {
@@ -18,6 +20,8 @@ sealed interface ApiResult<out T> {
 
 /** SENAITE renvoie bien plus de champs que ceux qu'on déclare. */
 internal val apiJson = Json { ignoreUnknownKeys = true }
+
+private val jsonMediaType = "application/json".toMediaType()
 
 internal object ApiTransport {
 
@@ -61,7 +65,36 @@ internal object ApiTransport {
         return execute(request, parse)
     }
 
-    /** Exécution et traduction des erreurs, communes aux deux entrées. */
+    /**
+     * POST avec un corps JSON déjà sérialisé. Même contrat que [get] : l'appelant
+     * fournit le chemin et la lecture de la réponse.
+     */
+    fun <T> post(
+        path: String,
+        body: String,
+        parse: (String) -> T
+    ): ApiResult<T> {
+        val credentials = CredentialStore.read() ?: return ApiResult.Unauthorized
+
+        val url = ApiConfig.baseUrl(credentials)
+            ?.newBuilder()
+            ?.addPathSegments(path.trim('/'))
+            ?.build()
+            ?: return ApiResult.InvalidUrl
+
+        val request = Request.Builder()
+            .url(url)
+            .header(
+                "Authorization",
+                okhttp3.Credentials.basic(credentials.username, credentials.password)
+            )
+            .post(body.toRequestBody(jsonMediaType))
+            .build()
+
+        return execute(request, parse)
+    }
+
+    /** Exécution et traduction des erreurs, communes aux trois entrées. */
     private fun <T> execute(request: Request, parse: (String) -> T): ApiResult<T> =
         try {
             http.newCall(request).execute().use { response ->
