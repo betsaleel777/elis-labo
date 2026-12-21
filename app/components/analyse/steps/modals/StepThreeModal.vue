@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm';
 import { useAnalysisProfiles } from '~/composables/useAnalysisProfiles';
+import { useAnalysisServices } from '~/composables/useAnalysisServices';
 import { useAnalysisSpecifications } from '~/composables/useAnalysisSpecifications';
 
 const props = defineProps<{ isOpen?: boolean }>()
@@ -30,24 +31,15 @@ const onNext = async () => {
   if (await form.value?.validate({ silent: true })) emit('validate')
 }
 
-/** Analyses de laboratoire : liste plate, la catégorie est reprise dans le libellé. */
-const labAnalyses = [
-  { label: 'Microbiologie — Dénombrement total', value: 'denombrement-total' },
-  { label: 'Microbiologie — Escherichia coli', value: 'e-coli' },
-  { label: 'Microbiologie — Salmonella', value: 'salmonella' },
-  { label: 'Physico-chimie — pH', value: 'ph' },
-  { label: 'Physico-chimie — Conductivité', value: 'conductivite' },
-  { label: 'Physico-chimie — Turbidité', value: 'turbidite' },
-  { label: 'Métaux lourds — Plomb', value: 'plomb' },
-  { label: 'Métaux lourds — Mercure', value: 'mercure' },
-  { label: 'Métaux lourds — Cadmium', value: 'cadmium' }
-]
-
 const sampleTemplates = [{ label: 'Modèle eau potable', value: 'eau-potable' }, { label: 'Modèle eau usée', value: 'eau-usee' }, { label: 'Modèle alimentaire', value: 'alimentaire' }]
 
 const { getList: getListAnalysisSpecification } = useAnalysisSpecifications()
 const { getList: getListAnalysisProfile } = useAnalysisProfiles()
+const { getList: getListAnalysisService } = useAnalysisServices()
 
+/** Analyses de laboratoire : le catalogue des prestations du labo. */
+const labAnalyses = computed(() =>
+  getListAnalysisService.data.value.map(s => ({ label: s.title, value: s.uid })))
 const analysisSpecifications = computed(() =>
   getListAnalysisSpecification.data.value.map(s => ({ label: s.title, value: s.uid })))
 const analysisProfiles = computed(() =>
@@ -58,6 +50,7 @@ watch(() => props.isOpen, open => {
   if (open) {
     getListAnalysisSpecification.execute()
     getListAnalysisProfile.execute()
+    getListAnalysisService.execute()
   }
 })
 </script>

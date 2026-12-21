@@ -1,4 +1,5 @@
 import { useAnalysisProfiles } from '~/composables/useAnalysisProfiles'
+import { useAnalysisServices } from '~/composables/useAnalysisServices'
 import { useAnalysisSpecifications } from '~/composables/useAnalysisSpecifications'
 import { useClients } from '~/composables/useClients'
 import { useContacts } from '~/composables/useContacts'
@@ -22,6 +23,7 @@ export function useInitialData() {
   const sampleConditions = useSampleConditions()
   const sampleContainers = useSampleContainers()
   const samplingDeviations = useSamplingDeviations()
+  const analysisServices = useAnalysisServices()
   const analysisSpecifications = useAnalysisSpecifications()
   const labContacts = useLabContacts()
   const analysisProfiles = useAnalysisProfiles()
@@ -40,6 +42,7 @@ export function useInitialData() {
       sampleConditions.fetchInitialData(),
       sampleContainers.fetchInitialData(),
       samplingDeviations.fetchInitialData(),
+      analysisServices.fetchInitialData(),
       analysisSpecifications.fetchInitialData(),
       labContacts.fetchInitialData(),
       analysisProfiles.fetchInitialData(),

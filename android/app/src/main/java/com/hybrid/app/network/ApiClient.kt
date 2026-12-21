@@ -1,6 +1,7 @@
 package com.hybrid.app.network
 
 import com.hybrid.app.models.AnalysisProfileServer
+import com.hybrid.app.models.AnalysisServiceServer
 import com.hybrid.app.models.AnalysisSpecificationServer
 import com.hybrid.app.models.ClientServer
 import com.hybrid.app.models.ContactLocal
@@ -149,6 +150,18 @@ object ApiClient {
             params = mapOf("complete" to "true", "limit" to "1000")
         ) {
                 body -> apiJson.decodeFromString<SenaiteResponse<LabContactServer>>(body).items
+        }
+
+    /**
+     * Les prestations du catalogue du laboratoire : le champ « Analyses de
+     * laboratoire » de la demande.
+     */
+    fun getAnalysisServiceSelectList(): ApiResult<List<AnalysisServiceServer>> =
+        ApiTransport.get(
+            path = "AnalysisService",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<AnalysisServiceServer>>(body).items
         }
 
     fun getAnalysisProfileSelectList(): ApiResult<List<AnalysisProfileServer>> =

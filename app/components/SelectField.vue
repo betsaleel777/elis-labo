@@ -16,7 +16,6 @@ const props = defineProps<{
 const emit = defineEmits<{ 'update:modelValue': [value: T | undefined] }>()
 
 // Branche le champ sur son UFormField : anneau rouge en erreur et validation
-// redéclenchée comme avec un input Nuxt UI. `props` brut, jamais un proxy.
 const { id, color, highlight, disabled, emitFormChange, emitFormBlur } = useFormField(props)
 
 const { open } = useSelectModal()

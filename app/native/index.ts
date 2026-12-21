@@ -1,6 +1,7 @@
 import { registerPlugin } from '@capacitor/core'
 import type { AnalyseRequestPlugin } from '~/types/analyse-request'
 import type { AnalysisProfilePlugin } from '~/types/analysis-profile'
+import type { AnalysisServicePlugin } from '~/types/analysis-service'
 import type { AnalysisSpecificationPlugin } from '~/types/analysis-specification'
 import type { AuthPlugin } from '~/types/auth'
 import type { ClientPlugin } from '~/types/client'
@@ -15,6 +16,7 @@ import type { StorageLocationPlugin } from '~/types/storage-location'
 
 const AnalyseRequestNative = registerPlugin<AnalyseRequestPlugin>('AnalyseRequest')
 const AnalysisProfileNative = registerPlugin<AnalysisProfilePlugin>('AnalysisProfile')
+const AnalysisServiceNative = registerPlugin<AnalysisServicePlugin>('AnalysisService')
 const AnalysisSpecificationNative = registerPlugin<AnalysisSpecificationPlugin>('AnalysisSpecification')
 const AuthNative = registerPlugin<AuthPlugin>('Auth')
 const ClientNative = registerPlugin<ClientPlugin>('Client')
@@ -30,6 +32,7 @@ const StorageLocationNative = registerPlugin<StorageLocationPlugin>('StorageLoca
 export {
   AnalyseRequestNative,
   AnalysisProfileNative,
+  AnalysisServiceNative,
   AnalysisSpecificationNative,
   AuthNative,
   ClientNative,

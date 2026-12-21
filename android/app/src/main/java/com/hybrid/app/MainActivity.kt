@@ -4,6 +4,7 @@ import android.os.Bundle
 import com.getcapacitor.BridgeActivity
 import com.hybrid.app.plugins.AnalyseRequestPlugin
 import com.hybrid.app.plugins.AnalysisProfilePlugin
+import com.hybrid.app.plugins.AnalysisServicePlugin
 import com.hybrid.app.plugins.AnalysisSpecificationPlugin
 import com.hybrid.app.plugins.AuthPlugin
 import com.hybrid.app.plugins.ClientPlugin
@@ -20,6 +21,7 @@ class MainActivity: BridgeActivity(){
     override fun onCreate(savedInstanceState: Bundle?) {
         registerPlugin(AnalyseRequestPlugin::class.java)
         registerPlugin(AnalysisProfilePlugin::class.java)
+        registerPlugin(AnalysisServicePlugin::class.java)
         registerPlugin(AnalysisSpecificationPlugin::class.java)
         registerPlugin(AuthPlugin::class.java)
         registerPlugin(ClientPlugin::class.java)
