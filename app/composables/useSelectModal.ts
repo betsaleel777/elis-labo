@@ -21,9 +21,6 @@ export interface SelectModalRequest {
 }
 
 /*
- * État au niveau module plutôt que `useState` : la charge contient des callbacks,
- * qui n'ont rien à faire dans l'état Nuxt. `ssr: false`, donc pas de fuite entre requêtes.
- *
  * Une seule instance de `SelectModal` (montée dans app.vue) sert tous les champs.
  */
 const isOpen = ref(false)

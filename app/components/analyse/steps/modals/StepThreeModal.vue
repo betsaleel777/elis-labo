@@ -44,7 +44,6 @@ const labAnalyses = [
 ]
 
 const sampleTemplates = [{ label: 'Modèle eau potable', value: 'eau-potable' }, { label: 'Modèle eau usée', value: 'eau-usee' }, { label: 'Modèle alimentaire', value: 'alimentaire' }]
-const publicationSpecifications = [{ label: 'Spécification de rapport A', value: 'rapport-a' }, { label: 'Spécification de rapport B', value: 'rapport-b' }]
 
 const { getList: getListAnalysisSpecification } = useAnalysisSpecifications()
 const { getList: getListAnalysisProfile } = useAnalysisProfiles()

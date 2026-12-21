@@ -2,6 +2,7 @@
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm';
 import { useLabContacts } from '~/composables/useLabContacts';
 import { useSampleConditions } from '~/composables/useSampleConditions';
+import { useSampleContainers } from '~/composables/useSampleContainers';
 import { useSamplePreservations } from '~/composables/useSamplePreservations';
 import { useSampleTypes } from '~/composables/useSampleTypes';
 import { useSamplingDeviations } from '~/composables/useSamplingDeviations';
@@ -33,6 +34,7 @@ const { getList: getListSampleType } = useSampleTypes()
 const { getList: getListPreservation } = useSamplePreservations()
 const { getList: getListStorageLocation } = useStorageLocations()
 const { getList: getListSampleCondition } = useSampleConditions()
+const { getList: getListSampleContainer } = useSampleContainers()
 const { getList: getListSamplingDeviation } = useSamplingDeviations()
 const { getList: getListLabContact } = useLabContacts()
 
@@ -42,8 +44,8 @@ const storageLocations = computed(() => getListStorageLocation.data.value.map(l 
 const sampleConditions = computed(() => getListSampleCondition.data.value.map(c => ({ label: c.title, value: c.uid })))
 const samplingDeviations = computed(() => getListSamplingDeviation.data.value.map(d => ({ label: d.title, value: d.uid })))
 const storagePersons = computed(() => getListLabContact.data.value.map(c => ({ label: c.title, value: c.uid })))
+const containers = computed(() => getListSampleContainer.data.value.map(c => ({ label: c.title, value: c.uid })))
 const samplePoints = [{ label: 'Point de prélèvement A', value: 'point-a' }, { label: 'Point de prélèvement B', value: 'point-b' }]
-const containers = [{ label: 'Flacon 100 ml', value: 'flacon-100' }, { label: 'Flacon 500 ml', value: 'flacon-500' }, { label: 'Sachet stérile', value: 'sachet-sterile' }]
 
 watch(() => state.value.sampleTypeUid, uid => state.value.sampleTypeLabel = sampleTypes.value.find(t => t.value === uid)?.label)
 watch(() => state.value.samplePointUid, uid => state.value.samplePointLabel = samplePoints.find(p => p.value === uid)?.label)
@@ -56,6 +58,7 @@ watch(() => props.isOpen, open => {
     getListPreservation.execute()
     getListStorageLocation.execute()
     getListSampleCondition.execute()
+    getListSampleContainer.execute()
     getListSamplingDeviation.execute()
     getListLabContact.execute()
   }

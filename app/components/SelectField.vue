@@ -1,7 +1,6 @@
 <script setup lang="ts" generic="T extends SelectValue">
 import { useSelectModal, type SelectOption, type SelectValue } from '~/composables/useSelectModal'
 
-/** Sélection unique : la valeur du modèle est la valeur de l'option, l'input n'affiche que le libellé. */
 const props = defineProps<{
   modelValue?: T
   items: SelectOption<T>[]
@@ -43,13 +42,6 @@ const openModal = () => {
 </script>
 
 <template>
-  <!--
-    Le clic est porté par le conteneur, et l'UInput est neutralisé au pointeur :
-    `inheritAttrs: false` sur UInput ferait tomber un @click sur l'<input> seul,
-    donc pas sur le chevron. Conséquence utile : l'input ne peut plus prendre le
-    focus, donc le clavier logiciel Android ne monte jamais — `readonly` et
-    `inputmode="none"` restent en ceinture et bretelles.
-  -->
   <div class="w-full cursor-pointer" @click="openModal">
     <UInput :model-value="displayed" :id="id" :name="name" :color="color" :highlight="highlight"
       :disabled="disabled" :placeholder="placeholder" readonly inputmode="none" size="xl"

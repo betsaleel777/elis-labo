@@ -4,6 +4,7 @@ import { useClients } from '~/composables/useClients'
 import { useContacts } from '~/composables/useContacts'
 import { useLabContacts } from '~/composables/useLabContacts'
 import { useSampleConditions } from '~/composables/useSampleConditions'
+import { useSampleContainers } from '~/composables/useSampleContainers'
 import { useSamplePreservations } from '~/composables/useSamplePreservations'
 import { useSampleTypes } from '~/composables/useSampleTypes'
 import { useSamplingDeviations } from '~/composables/useSamplingDeviations'
@@ -19,6 +20,7 @@ export function useInitialData() {
   const samplePreservations = useSamplePreservations()
   const storageLocations = useStorageLocations()
   const sampleConditions = useSampleConditions()
+  const sampleContainers = useSampleContainers()
   const samplingDeviations = useSamplingDeviations()
   const analysisSpecifications = useAnalysisSpecifications()
   const labContacts = useLabContacts()
@@ -36,6 +38,7 @@ export function useInitialData() {
       samplePreservations.fetchInitialData(),
       storageLocations.fetchInitialData(),
       sampleConditions.fetchInitialData(),
+      sampleContainers.fetchInitialData(),
       samplingDeviations.fetchInitialData(),
       analysisSpecifications.fetchInitialData(),
       labContacts.fetchInitialData(),

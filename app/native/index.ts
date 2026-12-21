@@ -7,6 +7,7 @@ import type { ClientPlugin } from '~/types/client'
 import type { ContactPlugin } from '~/types/contact'
 import type { LabContactPlugin } from '~/types/lab-contact'
 import type { SampleConditionPlugin } from '~/types/sample-condition'
+import type { SampleContainerPlugin } from '~/types/sample-container'
 import type { SamplePreservationPlugin } from '~/types/sample-preservation'
 import type { SampleTypePlugin } from '~/types/sample-type'
 import type { SamplingDeviationPlugin } from '~/types/sampling-deviation'
@@ -20,6 +21,7 @@ const ClientNative = registerPlugin<ClientPlugin>('Client')
 const ContactNative = registerPlugin<ContactPlugin>('Contact')
 const LabContactNative = registerPlugin<LabContactPlugin>('LabContact')
 const SampleConditionNative = registerPlugin<SampleConditionPlugin>('SampleCondition')
+const SampleContainerNative = registerPlugin<SampleContainerPlugin>('SampleContainer')
 const SamplePreservationNative = registerPlugin<SamplePreservationPlugin>('SamplePreservation')
 const SampleTypeNative = registerPlugin<SampleTypePlugin>('SampleType')
 const SamplingDeviationNative = registerPlugin<SamplingDeviationPlugin>('SamplingDeviation')
@@ -34,6 +36,7 @@ export {
   ContactNative,
   LabContactNative,
   SampleConditionNative,
+  SampleContainerNative,
   SamplePreservationNative,
   SampleTypeNative,
   SamplingDeviationNative,
