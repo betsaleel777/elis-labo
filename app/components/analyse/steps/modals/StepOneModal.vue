@@ -60,15 +60,15 @@ watch(() => props.isOpen, open => {
     <ion-content class="ion-padding">
       <UForm ref="form" :schema="stepOneSchema" :state="state" class="flex flex-col gap-4">
         <UFormField name="clientUid" label="Client" required description="Sélectionner le client pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.clientUid" :items="clients" value-key="value" placeholder="Choisir un client" class="w-full" />
+          <SelectField v-model="state.clientUid" :items="clients" title="Client" placeholder="Choisir un client" :clearable="false" />
         </UFormField>
 
         <UFormField name="contactUid" label="Contact" required description="Sélectionner le contact principal pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.contactUid" :items="contacts" value-key="value" placeholder="Choisir un contact" class="w-full" />
+          <SelectField v-model="state.contactUid" :items="contacts" title="Contact" placeholder="Choisir un contact" :clearable="false" />
         </UFormField>
 
         <UFormField name="ccContactUids" label="CC Contact" description="Contacts en copie des notifications par e-mail.">
-          <USelectMenu :portal="false" v-model="state.ccContactUids" :items="contacts" value-key="value" multiple placeholder="Choisir des contacts" class="w-full" />
+          <MultiSelectField v-model="state.ccContactUids" :items="contacts" title="CC Contact" placeholder="Choisir des contacts" />
         </UFormField>
 
         <UFormField name="ccEmails" label="Emails" description="Adresses e-mail supplémentaires à notifier en copie.">
@@ -86,7 +86,7 @@ watch(() => props.isOpen, open => {
 
         <UFormField name="primarySampleUid" label="Primary Sample"
           description="Sélectionner un échantillon pour créer un échantillon secondaire.">
-          <USelectMenu :portal="false" v-model="state.primarySampleUid" :items="primarySamples" value-key="value" placeholder="Choisir un échantillon" class="w-full" />
+          <SelectField v-model="state.primarySampleUid" :items="primarySamples" title="Primary Sample" placeholder="Choisir un échantillon" />
         </UFormField>
 
         <UFormField name="composed">

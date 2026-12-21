@@ -93,16 +93,16 @@ watch(hasPreservation, visible => {
         </UFormField>
 
         <UFormField name="sampleTypeUid" label="Sample Type" required description="Nature de l'échantillon prélevé.">
-          <USelectMenu :portal="false" v-model="state.sampleTypeUid" value-key="value" :items="sampleTypes" placeholder="Choisir un type" class="w-full" />
+          <SelectField v-model="state.sampleTypeUid" :items="sampleTypes" title="Sample Type" placeholder="Choisir un type" :clearable="false" />
         </UFormField>
 
         <UFormField name="samplePointUid" label="Sample Point" description="Lieu où l'échantillon a été prélevé.">
-          <USelectMenu :portal="false" v-model="state.samplePointUid" value-key="value" :items="samplePoints" placeholder="Choisir un point" class="w-full" />
+          <SelectField v-model="state.samplePointUid" :items="samplePoints" title="Sample Point" placeholder="Choisir un point" />
         </UFormField>
 
         <UFormField name="samplingDeviationUid" label="Sampling Deviation"
           description="Écart constaté par rapport au protocole de prélèvement.">
-          <USelectMenu :portal="false" v-model="state.samplingDeviationUid" value-key="value" :items="samplingDeviations" placeholder="Choisir un écart" class="w-full" />
+          <SelectField v-model="state.samplingDeviationUid" :items="samplingDeviations" title="Sampling Deviation" placeholder="Choisir un écart" />
         </UFormField>
 
         <UFormField name="environmentalConditions" label="Conditions environnementales"
@@ -111,15 +111,15 @@ watch(hasPreservation, visible => {
         </UFormField>
 
         <UFormField name="sampleConditionUid" label="Sample Condition" description="État de l'échantillon.">
-          <USelectMenu :portal="false" v-model="state.sampleConditionUid" value-key="value" :items="sampleConditions" placeholder="Choisir un état" class="w-full" />
+          <SelectField v-model="state.sampleConditionUid" :items="sampleConditions" title="Sample Condition" placeholder="Choisir un état" />
         </UFormField>
 
         <UFormField name="containerUid" label="Container" description="Sélectionner un contenant pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.containerUid" value-key="value" :items="containers" placeholder="Choisir un contenant" class="w-full" />
+          <SelectField v-model="state.containerUid" :items="containers" title="Container" placeholder="Choisir un contenant" />
         </UFormField>
 
         <UFormField name="preservationUid" label="Preservation" description="Sélectionner la préservation nécessaire pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.preservationUid" value-key="value" :items="preservations" placeholder="Choisir une préservation" class="w-full" />
+          <SelectField v-model="state.preservationUid" :items="preservations" title="Preservation" placeholder="Choisir une préservation" />
         </UFormField>
 
         <UFormField v-show="hasPreservation" name="preservationDate" label="Date de conservation" description="Date de conservation de l'échantillon.">
@@ -127,11 +127,11 @@ watch(hasPreservation, visible => {
         </UFormField>
 
         <UFormField name="storedByUid" label="Personne ayant stocké" description="Personne ayant conservé l'échantillon.">
-          <USelectMenu :portal="false" v-model="state.storedByUid" value-key="value" :items="storagePersons" placeholder="Choisir une personne" class="w-full" />
+          <SelectField v-model="state.storedByUid" :items="storagePersons" title="Personne ayant stocké" placeholder="Choisir une personne" />
         </UFormField>
 
         <UFormField name="storageLocationUid" label="Storage Location" description="Lieu où l'échantillon est conservé.">
-          <USelectMenu :portal="false" v-model="state.storageLocationUid" value-key="value" :items="storageLocations" placeholder="Choisir un emplacement" class="w-full" />
+          <SelectField v-model="state.storageLocationUid" :items="storageLocations" title="Storage Location" placeholder="Choisir un emplacement" />
         </UFormField>
       </UForm>
     </ion-content>

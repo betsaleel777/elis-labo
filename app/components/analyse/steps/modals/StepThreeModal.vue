@@ -30,26 +30,17 @@ const onNext = async () => {
   if (await form.value?.validate({ silent: true })) emit('validate')
 }
 
-/** Champ select groupé : analyses de laboratoire regroupées par catégorie. */
+/** Analyses de laboratoire : liste plate, la catégorie est reprise dans le libellé. */
 const labAnalyses = [
-  [
-    { label: 'Microbiologie', type: 'label' as const },
-    { label: 'Dénombrement total', value: 'denombrement-total' },
-    { label: 'Escherichia coli', value: 'e-coli' },
-    { label: 'Salmonella', value: 'salmonella' }
-  ],
-  [
-    { label: 'Physico-chimie', type: 'label' as const },
-    { label: 'pH', value: 'ph' },
-    { label: 'Conductivité', value: 'conductivite' },
-    { label: 'Turbidité', value: 'turbidite' }
-  ],
-  [
-    { label: 'Métaux lourds', type: 'label' as const },
-    { label: 'Plomb', value: 'plomb' },
-    { label: 'Mercure', value: 'mercure' },
-    { label: 'Cadmium', value: 'cadmium' }
-  ]
+  { label: 'Microbiologie — Dénombrement total', value: 'denombrement-total' },
+  { label: 'Microbiologie — Escherichia coli', value: 'e-coli' },
+  { label: 'Microbiologie — Salmonella', value: 'salmonella' },
+  { label: 'Physico-chimie — pH', value: 'ph' },
+  { label: 'Physico-chimie — Conductivité', value: 'conductivite' },
+  { label: 'Physico-chimie — Turbidité', value: 'turbidite' },
+  { label: 'Métaux lourds — Plomb', value: 'plomb' },
+  { label: 'Métaux lourds — Mercure', value: 'mercure' },
+  { label: 'Métaux lourds — Cadmium', value: 'cadmium' }
 ]
 
 const sampleTemplates = [{ label: 'Modèle eau potable', value: 'eau-potable' }, { label: 'Modèle eau usée', value: 'eau-usee' }, { label: 'Modèle alimentaire', value: 'alimentaire' }]
@@ -90,26 +81,26 @@ watch(() => props.isOpen, open => {
     <ion-content class="ion-padding">
       <UForm ref="form" :schema="stepThreeSchema" :state="state" class="flex flex-col gap-4">
         <UFormField name="analysisServiceUids" label="Analyses de laboratoire"
-          description="Sélectionner les analyses à réaliser, regroupées par catégorie." required>
-          <USelectMenu :portal="false" v-model="state.analysisServiceUids" value-key="value" :items="labAnalyses" multiple placeholder="Choisir des analyses" class="w-full" />
+          description="Sélectionner les analyses à réaliser." required>
+          <MultiSelectField v-model="state.analysisServiceUids" :items="labAnalyses" title="Analyses de laboratoire" placeholder="Choisir des analyses" />
         </UFormField>
 
         <UFormField name="sampleTemplateUid" label="Sample Template" description="Sélectionner un modèle d'analyse pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.sampleTemplateUid" value-key="value" :items="sampleTemplates" placeholder="Choisir un modèle" class="w-full" />
+          <SelectField v-model="state.sampleTemplateUid" :items="sampleTemplates" title="Sample Template" placeholder="Choisir un modèle" />
         </UFormField>
 
         <UFormField name="analysisProfileUids" label="Analysis Profiles" description="Sélectionner des profils d'analyse pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.analysisProfileUids" value-key="value" multiple :items="analysisProfiles" placeholder="Choisir des profils" class="w-full" />
+          <MultiSelectField v-model="state.analysisProfileUids" :items="analysisProfiles" title="Analysis Profiles" placeholder="Choisir des profils" />
         </UFormField>
 
         <UFormField name="analysisSpecificationUid" label="Analysis Specification"
           description="Sélectionner une spécification d'analyse pour cet échantillon.">
-          <USelectMenu :portal="false" v-model="state.analysisSpecificationUid" value-key="value" :items="analysisSpecifications" placeholder="Choisir une spécification" class="w-full" />
+          <SelectField v-model="state.analysisSpecificationUid" :items="analysisSpecifications" title="Analysis Specification" placeholder="Choisir une spécification" />
         </UFormField>
 
         <UFormField name="publicationSpecificationUid" label="Publication Specification"
           description="Spécification d'analyse à utiliser dans le rapport de publication.">
-          <USelectMenu :portal="false" v-model="state.publicationSpecificationUid" value-key="value" :items="analysisSpecifications" placeholder="Choisir une spécification" class="w-full" />
+          <SelectField v-model="state.publicationSpecificationUid" :items="analysisSpecifications" title="Publication Specification" placeholder="Choisir une spécification" />
         </UFormField>
       </UForm>
     </ion-content>

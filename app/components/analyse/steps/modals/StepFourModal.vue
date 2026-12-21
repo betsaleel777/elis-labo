@@ -65,15 +65,15 @@ const batchSubGroups = [
         </UFormField>
 
         <UFormField name="priority" label="Priorité">
-          <USelectMenu :portal="false" v-model="state.priority" value-key="value" :items="priorities" placeholder="Choisir une priorité" class="w-full" />
+          <SelectField v-model="state.priority" :items="priorities" title="Priorité" placeholder="Choisir une priorité" :clearable="false" />
         </UFormField>
 
         <UFormField name="excludeFromInvoice" label="Exclus de la facture" description="Les analyses doivent-elles être exclues de la facture ?">
-          <USelectMenu :portal="false" v-model="state.excludeFromInvoice" value-key="value" :items="invoiceExclusions" placeholder="Choisir une option" class="w-full" />
+          <SelectField v-model="state.excludeFromInvoice" :items="invoiceExclusions" title="Exclus de la facture" placeholder="Choisir une option" :clearable="false" />
         </UFormField>
 
         <UFormField name="batchSubGroupUid" label="Batch Sub-group" description="Sous-groupe de lot assigné à cette demande.">
-          <USelectMenu :portal="false" v-model="state.batchSubGroupUid" value-key="value" :items="batchSubGroups" placeholder="Choisir un sous-groupe" class="w-full" />
+          <SelectField v-model="state.batchSubGroupUid" :items="batchSubGroups" title="Batch Sub-group" placeholder="Choisir un sous-groupe" />
         </UFormField>
 
         <UFormField name="remarks" label="Remarques" description="Remarques et commentaires pour cette demande.">
