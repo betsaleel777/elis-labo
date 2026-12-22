@@ -12,8 +12,11 @@ export function useAnalyseRequest() {
    * Enregistre en local puis tente l'envoi au serveur côté Kotlin.
    * L'entrée doit déjà être validée (voir `useAnalyseRequestForm`).
    */
-  const create = async (input: AnalyseRequestInput): Promise<AnalyseRequest> =>
-    await AnalyseRequestNative.create(input)
+  const create = async (input: AnalyseRequestInput): Promise<AnalyseRequest> => {
+    const request = await AnalyseRequestNative.create(input)
+    await getList.refresh()
+    return request
+  }
 
   return {
     getList,

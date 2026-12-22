@@ -7,15 +7,13 @@ import { loginErrorMessage } from '~/utils/auth'
 const authSchema = v.object({
   username: v.pipe(v.string(), v.nonEmpty("Le nom d'utilisateur est obligatoire")),
   password: v.pipe(v.string(), v.nonEmpty("Le mot de passe est obligatoire")),
-  host: v.pipe(v.string(), v.nonEmpty("Le nom de domaine de l'api est obligatoire")),
-  site: v.pipe(v.string(), v.nonEmpty("Le site est obligatoire"))
+  url: v.pipe(v.string(), v.nonEmpty("L'adresse du serveur est obligatoire"))
 })
 export type Credentials = v.InferInput<typeof authSchema>
 const createInitialState = (): Credentials => ({
   username:'',
   password:'',
-  host:'',
-  site:''
+  url:''
 })
 export const useAuthForm = () => {
   const state = useState<Credentials>('auth-form', createInitialState)

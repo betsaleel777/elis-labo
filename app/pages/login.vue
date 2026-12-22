@@ -21,101 +21,70 @@ const showPassword = ref(false)
             <p class="mt-1 text-sm text-muted">Connectez-vous pour accéder à votre laboratoire</p>
           </div>
         </div>
+        <UForm ref="form" :schema="authSchema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
+          <UFormField name="username" label="Nom d'utilisateur" required>
+            <UInput
+              v-model="state.username"
+              type="text"
+              placeholder="Ahoussou"
+              autocomplete="username"
+              autocapitalize="none"
+              :autocorrect="false"
+              size="xl"
+              class="w-full"
+            >
+              <template #leading>
+                <ion-icon :icon="ioniconsPersonSharp" class="text-lg text-muted" />
+              </template>
+            </UInput>
+          </UFormField>
 
-        <u-card class="w-full">
-          <UForm ref="form" :schema="authSchema" :state="state" class="flex flex-col gap-6" @submit="onSubmit">
-            <!-- Compte -->
-            <fieldset class="flex flex-col gap-4">
-              <legend class="mb-2 text-xs font-medium uppercase tracking-wide text-muted">Compte</legend>
-
-              <UFormField name="username" label="Nom d'utilisateur" required>
-                <UInput
-                  v-model="state.username"
-                  type="text"
-                  placeholder="Ahoussou"
-                  autocomplete="username"
-                  autocapitalize="none"
-                  :autocorrect="false"
-                  size="lg"
-                  class="w-full"
+          <UFormField name="password" label="Mot de passe" required>
+            <UInput
+              v-model="state.password"
+              :type="showPassword ? 'text' : 'password'"
+              autocomplete="current-password"
+              size="xl"
+              class="w-full"
+              :ui="{ trailing: 'pe-1' }"
+            >
+              <template #trailing>
+                <u-button
+                  color="neutral"
+                  variant="link"
+                  size="sm"
+                  :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                  :aria-pressed="showPassword"
+                  @click="showPassword = !showPassword"
                 >
-                  <template #leading>
-                    <ion-icon :icon="ioniconsPersonSharp" class="text-lg text-muted" />
-                  </template>
-                </UInput>
-              </UFormField>
+                  <ion-icon :icon="showPassword ? ioniconsEyeOffSharp : ioniconsEyeSharp" class="text-lg" />
+                </u-button>
+              </template>
+            </UInput>
+          </UFormField>
 
-              <UFormField name="password" label="Mot de passe" required>
-                <UInput
-                  v-model="state.password"
-                  :type="showPassword ? 'text' : 'password'"
-                  autocomplete="current-password"
-                  size="lg"
-                  class="w-full"
-                  :ui="{ trailing: 'pe-1' }"
-                >
-                  <template #trailing>
-                    <u-button
-                      color="neutral"
-                      variant="link"
-                      size="sm"
-                      :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
-                      :aria-pressed="showPassword"
-                      @click="showPassword = !showPassword"
-                    >
-                      <ion-icon :icon="showPassword ? ioniconsEyeOffSharp : ioniconsEyeSharp" class="text-lg" />
-                    </u-button>
-                  </template>
-                </UInput>
-              </UFormField>
-            </fieldset>
+          <UFormField name="url" label="Adresse du serveur" required>
+            <UInput
+              v-model="state.url"
+              type="text"
+              inputmode="url"
+              placeholder="mondomaine.com/lobakro"
+              autocapitalize="none"
+              :autocorrect="false"
+              size="xl"
+              class="w-full"
+            >
+              <template #leading>
+                <ion-icon :icon="ioniconsGlobeSharp" class="text-lg text-muted" />
+              </template>
+            </UInput>
+          </UFormField>
 
-            <u-separator />
-
-            <!-- Serveur -->
-            <fieldset class="flex flex-col gap-4">
-              <legend class="mb-2 text-xs font-medium uppercase tracking-wide text-muted">Serveur</legend>
-
-              <UFormField name="host" label="Nom de domaine" required>
-                <UInput
-                  v-model="state.host"
-                  type="text"
-                  inputmode="url"
-                  placeholder="mondomaine.com"
-                  autocapitalize="none"
-                  :autocorrect="false"
-                  size="lg"
-                  class="w-full"
-                >
-                  <template #leading>
-                    <ion-icon :icon="ioniconsGlobeSharp" class="text-lg text-muted" />
-                  </template>
-                </UInput>
-              </UFormField>
-
-              <UFormField name="site" label="Site" required>
-                <UInput
-                  v-model="state.site"
-                  type="text"
-                  placeholder="lobakro"
-                  autocapitalize="none"
-                  :autocorrect="false"
-                  size="lg"
-                  class="w-full"
-                >
-                  <template #leading>
-                    <ion-icon :icon="ioniconsLocationSharp" class="text-lg text-muted" />
-                  </template>
-                </UInput>
-              </UFormField>
-            </fieldset>
-
-            <u-button type="submit" color="primary" size="lg" block :disabled="hasErrors" :loading="loading">
-              <ion-icon :icon="ioniconsLogInSharp" class="text-lg" />
-              Se connecter
-            </u-button>
-          </UForm>
-        </u-card>
+          <u-button class="mt-2" type="submit" color="primary" size="lg" block :disabled="hasErrors" :loading="loading">
+            <ion-icon :icon="ioniconsLogInSharp" class="text-lg" />
+            Se connecter
+          </u-button>
+        </UForm>
       </div>
     </ion-content>
   </ion-page>

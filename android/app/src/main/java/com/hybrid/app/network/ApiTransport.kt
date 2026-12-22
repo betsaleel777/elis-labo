@@ -40,6 +40,24 @@ internal object ApiTransport {
         return execute(Request.Builder().url(url).build(), parse)
     }
 
+    /**
+     * Appel public, sur une adresse pas encore enregistrée : aucun identifiant
+     * n'est lu ni envoyé. Sert à sonder une instance avant la connexion.
+     */
+    fun <T> probe(
+        url: String,
+        path: String,
+        parse: (String) -> T
+    ): ApiResult<T> {
+        val target = ApiConfig.baseUrl(url)
+            ?.newBuilder()
+            ?.addPathSegments(path.trim('/'))
+            ?.build()
+            ?: return ApiResult.InvalidUrl
+
+        return execute(Request.Builder().url(target).build(), parse)
+    }
+
     fun <T> get(
         path: String,
         params: Map<String, String> = emptyMap(),

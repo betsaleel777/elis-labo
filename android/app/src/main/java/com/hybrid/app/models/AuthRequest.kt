@@ -6,8 +6,8 @@ import kotlinx.serialization.Serializable
 data class Credentials (
     val username: String,
     val password: String,
-    val site: String,
-    val host: String,
+    /** Adresse du serveur telle que saisie : « mondomaine.com/lobakro ». */
+    val url: String,
  )
 
 /**
@@ -21,20 +21,17 @@ data class SenaiteResponse<T>(
 )
 
 @Serializable
+data class VersionResponse(
+    val url: String,
+    val version: String,
+)
+
+@Serializable
 data class UserProfile(
     val username: String,
     val roles: List<String> = emptyList(),
     val authenticated: Boolean = false,
 )
-
-sealed interface LoginResult {
-    data class Success(val profile: UserProfile) : LoginResult
-    data object InvalidCredentials : LoginResult   // 401 : mauvais identifiants
-    data object InvalidUrl : LoginResult           // host ou site inexploitable
-    data object Offline : LoginResult              // pas de réseau
-    data object InvalidResponse : LoginResult      // JSON inattendu
-    data class ServerError(val code: Int) : LoginResult
-}
 
 /**
  * État rendu au TS

@@ -18,8 +18,7 @@ const hasErrors = computed(() => (form.value?.errors?.length ?? 0) > 0)
 
 // Le formulaire est démonté à la fermeture : ni le montage ni le démontage ne doivent changer la couleur.
 watch(() => form.value?.errors?.length, (count, previous) => {
-  if (count !== undefined && previous !== undefined)
-    emit('error', count > 0)
+  if (count !== undefined && previous !== undefined) emit('error', count > 0)
 })
 
 // La règle porte sur trois champs : choisir un modèle ou un profil doit aussi lever l'erreur.

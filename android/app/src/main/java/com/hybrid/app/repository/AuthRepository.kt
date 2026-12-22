@@ -2,7 +2,7 @@ package com.hybrid.app.repository
 
 import com.hybrid.app.models.AuthState
 import com.hybrid.app.models.Credentials
-import com.hybrid.app.models.LoginResult
+import com.hybrid.app.models.UserProfile
 import com.hybrid.app.network.ApiClient
 import com.hybrid.app.network.ApiResult
 import com.hybrid.app.security.CredentialStore
@@ -11,24 +11,26 @@ import kotlin.time.Clock
 
 object AuthRepository {
 
-    fun login(credentials: Credentials): LoginResult {
-        // 1. Contrôle des identifiants via /login (paramètres d'URL, pas d'en-tête)
-        val loginResult = ApiClient.login(credentials)
-        if (loginResult !is ApiResult.Ok) return loginResult.toLoginFailure()
+    fun login(credentials: Credentials): ApiResult<UserProfile> {
 
-        // Un 200 ne suffit pas: le serveur peut répondre authenticated: false
-        if (!loginResult.value) return LoginResult.InvalidCredentials
+        val checkResult = ApiClient.check(credentials.url)
+        if (checkResult !is ApiResult.Ok) return ApiResult.InvalidUrl
+
+        val loginResult = ApiClient.login(credentials)
+        if (loginResult !is ApiResult.Ok) return ApiResult.Unauthorized
+
+        if (!loginResult.value) return ApiResult.Unauthorized
         CredentialStore.save(credentials)
 
-        // 2. Profil de l'utilisateur, cette fois en Basic Auth
+        // 3. Profil de l'utilisateur, cette fois en Basic Auth
         val userResult = ApiClient.currentUser()
-        if (userResult !is ApiResult.Ok) return userResult.toLoginFailure()
+        if (userResult !is ApiResult.Ok) return userResult
 
-        // 3. On n'enregistre qu'après un succès complet, jamais avant
+        // 4. On n'enregistre qu'après un succès complet, jamais avant
         SettingsStore.saveProfile(userResult.value)
         SettingsStore.lastLoginAt = Clock.System.now().toString()
 
-        return LoginResult.Success(userResult.value)
+        return userResult
     }
 
     /**
@@ -46,14 +48,4 @@ object AuthRepository {
         CredentialStore.clear()
         SettingsStore.clear()
     }
-}
-
-/** Traduit un échec de la couche réseau en échec métier. */
-private fun ApiResult<*>.toLoginFailure(): LoginResult = when (this) {
-    is ApiResult.Ok -> error("Ok n'est pas un échec")
-    ApiResult.Unauthorized -> LoginResult.InvalidCredentials
-    ApiResult.Offline -> LoginResult.Offline
-    ApiResult.InvalidUrl -> LoginResult.InvalidUrl
-    ApiResult.InvalidResponse -> LoginResult.InvalidResponse
-    is ApiResult.ServerError -> LoginResult.ServerError(code)
 }

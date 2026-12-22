@@ -51,7 +51,6 @@ const openModal = () => {
 </script>
 
 <template>
-  <!-- Même montage que SelectField : clic sur le conteneur, input neutralisé au pointeur. -->
   <div class="w-full cursor-pointer" @click="openModal">
     <UInput :model-value="displayed" :id="id" :name="name" :color="color" :highlight="highlight"
       :disabled="disabled" :placeholder="placeholder" readonly inputmode="none" size="xl"

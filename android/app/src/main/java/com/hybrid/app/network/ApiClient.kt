@@ -18,6 +18,7 @@ import com.hybrid.app.models.SamplingDeviationServer
 import com.hybrid.app.models.StorageLocationServer
 import com.hybrid.app.models.SenaiteResponse
 import com.hybrid.app.models.UserProfile
+import com.hybrid.app.models.VersionResponse
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -36,11 +37,13 @@ private val writeJson = Json { explicitNulls = false }
 
 object ApiClient {
 
+    fun check(url: String): ApiResult<Boolean> =
+        ApiTransport.probe(url, path = "version") { body ->
+            apiJson.decodeFromString<VersionResponse>(body)
+            true
+        }
     /**
-     * GET <base>/login?__ac_name=…&__ac_password=… — sans en-tête Basic.
-     *
-     * Rend la valeur du champ "authenticated" : un 200 ne suffit pas à conclure,
-     * car SENAITE peut répondre 200 avec authenticated: false.
+     * SENAITE peut répondre 200 avec authenticated: false.
      */
     fun login(credentials: Credentials): ApiResult<Boolean> =
         ApiTransport.login(credentials) { body ->
@@ -54,13 +57,6 @@ object ApiClient {
                 ?: throw SerializationException("Champ 'authenticated' absent de /login")
         }
 
-    /**
-     * POST <base>/AnalysisRequest/create — la route est `<resource>/create`, et non
-     * `create/<resource>` qui rend un 404 quel que soit le corps.
-     *
-     * `parent_path` est obligatoire : le conteneur d'une demande est le dossier du
-     * client. Sans lui, « No target container found ».
-     */
     fun createAnalysisRequest(payload: AnalysisRequestPayload): ApiResult<AnalysisRequestCreated> =
         ApiTransport.post(
             path = "AnalysisRequest/create",
@@ -80,15 +76,6 @@ object ApiClient {
                 ?: throw SerializationException("Réponse sans utilisateur")
         }
 
-    /**
-     * GET <base>/Client?complete=true&limit=1000 — la liste pour le menu déroulant.
-     *
-     * « Client » au singulier et avec une majuscule : senaite.jsonapi route par
-     * portal_type, pas par un nom de collection. « clients » rend un 404.
-     *
-     * `limit` est explicite : senaite.jsonapi pagine par défaut, et une liste
-     * tronquée n'apparaîtrait sous la forme d'aucune erreur.
-     */
     fun getClientSelectList(): ApiResult<List<ClientServer>> =
         ApiTransport.get(
             path = "Client",
@@ -153,10 +140,6 @@ object ApiClient {
                 body -> apiJson.decodeFromString<SenaiteResponse<SamplingDeviationServer>>(body).items
         }
 
-    /**
-     * Le portal_type est « AnalysisSpec », pas « AnalysisSpecification » :
-     * c'est le nom du type côté SENAITE, et lui seul route correctement.
-     */
     fun getAnalysisSpecificationSelectList(): ApiResult<List<AnalysisSpecificationServer>> =
         ApiTransport.get(
             path = "AnalysisSpec",

@@ -6,7 +6,7 @@ import com.hybrid.app.models.Credentials
 import androidx.core.content.edit
 
 /**
- * La connexion active : host, site, identifiant et mot de passe.
+ * La connexion active : adresse du serveur, identifiant et mot de passe.
  *
  * Fichier séparé de SettingsStore pour que clear() efface tout d'un coup.
  * Avec un store unique, logout() devrait énumérer les clés à supprimer,
@@ -18,8 +18,7 @@ import androidx.core.content.edit
  */
 
 private const val FILE = "credentials"
-private const val KEY_HOST = "host"
-private const val KEY_SITE = "site"
+private const val KEY_URL = "url"
 private const val KEY_USERNAME = "username"
 private const val KEY_PASSWORD = "password"
 
@@ -39,23 +38,20 @@ object CredentialStore {
     /** Appelé seulement après une connexion réussie. */
     fun save(credentials: Credentials) {
         store.edit(commit = true) {
-            putString(KEY_HOST, credentials.host)
-                .putString(KEY_SITE, credentials.site)
+            putString(KEY_URL, credentials.url)
                 .putString(KEY_USERNAME, credentials.username)
                 .putString(KEY_PASSWORD, credentials.password)
         }
     }
 
     fun read(): Credentials? {
-        val host = store.getString(KEY_HOST, null) ?: return null
-        val site = store.getString(KEY_SITE, null) ?: return null
+        val url = store.getString(KEY_URL, null) ?: return null
         val username = store.getString(KEY_USERNAME, null) ?: return null
         val password = store.getString(KEY_PASSWORD, null) ?: return null
         return Credentials(
             username = username,
             password = password,
-            site = site,
-            host = host,
+            url = url,
         )
     }
 

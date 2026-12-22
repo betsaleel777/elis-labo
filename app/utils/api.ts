@@ -4,7 +4,7 @@ import type { ErrorCode } from '~/types/api'
 const errorMessages: Record<ErrorCode, string> = {
   OFFLINE: "Aucune connexion réseau. Vous pourrez les récupérer depuis « Mettre à jour les données ».",
   UNAUTHORIZED: "Identifiants refusés par le serveur. Reconnectez-vous.",
-  INVALID_URL: "Adresse du serveur invalide. Vérifiez le domaine et le site.",
+  INVALID_URL: "Adresse du serveur invalide. Vérifiez l'adresse saisie.",
   INVALID_RESPONSE: "Réponse inattendue du serveur. Réessayez plus tard.",
   SERVER_ERROR: "Le serveur a rencontré une erreur. Réessayez plus tard.",
 }

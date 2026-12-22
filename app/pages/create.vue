@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm'
 
-
 const isReady = ref(false)
 const ionRouter = useIonRouter()
 const toast = useToast()
