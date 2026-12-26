@@ -1,6 +1,5 @@
 const statusConfig = {
   neutral: {
-    label: 'En attente',
     card: 'bg-elevated/50 ring-default hover:bg-elevated',
     ripple: 'text-dimmed',
     badge: 'bg-default text-muted ring-default',
@@ -11,7 +10,6 @@ const statusConfig = {
     description: 'text-muted'
   },
   success: {
-    label: 'Validé',
     card: 'bg-success/10 ring-success/40 hover:bg-success/15',
     ripple: 'text-success',
     badge: 'bg-success/15 text-success ring-success/30',
@@ -22,7 +20,6 @@ const statusConfig = {
     description: 'text-success/80'
   },
   error: {
-    label: 'À corriger',
     card: 'bg-error/10 ring-error/40 hover:bg-error/15',
     ripple: 'text-error',
     badge: 'bg-error/15 text-error ring-error/30',
@@ -34,17 +31,11 @@ const statusConfig = {
   }
 } as const
 
-const statusColor = {
-  'terminé': 'success',
-  'en cours': 'secondary',
-  'en vérification': 'warning'
-} as const
-
-/** Rendu du `status` de synchronisation renvoyé par Kotlin. */
+/** Couleur du badge selon le `status` de synchronisation renvoyé par Kotlin. Le libellé vient de `syncStatus.*`. */
 const syncStatusBadge = {
-  PENDING: { label: 'En attente', color: 'warning' },
-  SYNCED: { label: 'Envoyée', color: 'success' },
-  FAIL: { label: 'Échec', color: 'error' }
+  PENDING: { color: 'warning' },
+  SYNCED: { color: 'success' },
+  FAIL: { color: 'error' }
 } as const
 
-export { statusConfig, statusColor, syncStatusBadge }
+export { statusConfig, syncStatusBadge }

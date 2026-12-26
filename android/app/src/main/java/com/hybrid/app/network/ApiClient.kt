@@ -12,6 +12,7 @@ import com.hybrid.app.models.Credentials
 import com.hybrid.app.models.LabContactServer
 import com.hybrid.app.models.SampleConditionServer
 import com.hybrid.app.models.SampleContainerServer
+import com.hybrid.app.models.SamplePointServer
 import com.hybrid.app.models.SamplePreservationServer
 import com.hybrid.app.models.SampleTypeServer
 import com.hybrid.app.models.SamplingDeviationServer
@@ -97,7 +98,15 @@ object ApiClient {
             path = "SampleType",
             params = mapOf("complete" to "true", "limit" to "1000")
         ) {
-                body -> apiJson.decodeFromString<SenaiteResponse<SampleTypeServer>>(body).items
+            body -> apiJson.decodeFromString<SenaiteResponse<SampleTypeServer>>(body).items
+        }
+
+    fun getSamplePointSelectList(): ApiResult<List<SamplePointServer>> =
+        ApiTransport.get(
+            path = "SamplePoint",
+            params = mapOf("complete" to "true", "limit" to "1000")
+        ) {
+                body -> apiJson.decodeFromString<SenaiteResponse<SamplePointServer>>(body).items
         }
 
     fun getSamplePreservationSelectList(): ApiResult<List<SamplePreservationServer>> =

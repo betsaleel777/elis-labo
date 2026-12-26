@@ -4,6 +4,7 @@ import type { UserProfile } from '~/types/auth'
 // Hors de la fonction : une seule valeur partagée par toute l'application
 const profile = ref<UserProfile | null>(null)
 const loggedIn = ref(false)
+const firstConnexion = ref(false)
 let started = false
 
 /**
@@ -16,9 +17,11 @@ async function refreshAuth() {
     const state = await AuthNative.getState()
     loggedIn.value = state.loggedIn
     profile.value = state.profile ?? null
+    firstConnexion.value = state.firstConnexion
   } catch {
     loggedIn.value = false
     profile.value = null
+    firstConnexion.value = false
   }
 }
 
@@ -30,6 +33,7 @@ async function logout() {
   await AuthNative.logout()
   loggedIn.value = false
   profile.value = null
+  firstConnexion.value = false
 }
 
 export function useAuthState() {
@@ -40,6 +44,7 @@ export function useAuthState() {
   return {
     profile: readonly(profile),
     loggedIn: readonly(loggedIn),
+    firstConnexion: readonly(firstConnexion),
     refreshAuth,
     logout,
   }

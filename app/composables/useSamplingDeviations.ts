@@ -1,6 +1,6 @@
 import { SamplingDeviationNative } from '~/native'
 import type { SamplingDeviation } from '~/types/sampling-deviation'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useSamplingDeviations() {
   const getList = useAsyncData<SamplingDeviation[]>(
@@ -16,12 +16,12 @@ export function useSamplingDeviations() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchSamplingDeviations.execute()
     return fetchSamplingDeviations.error.value
-      ? errorMessage(fetchSamplingDeviations.error.value)
+      ? apiErrorKey(fetchSamplingDeviations.error.value)
       : null
   }
 

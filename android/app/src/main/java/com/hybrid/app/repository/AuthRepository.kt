@@ -29,6 +29,8 @@ object AuthRepository {
         // 4. On n'enregistre qu'après un succès complet, jamais avant
         SettingsStore.saveProfile(userResult.value)
         SettingsStore.lastLoginAt = Clock.System.now().toString()
+        // Le web s'en sert pour ne télécharger les données de référence qu'une fois
+        SettingsStore.firstConnexion = true
 
         return userResult
     }
@@ -39,7 +41,11 @@ object AuthRepository {
      */
     fun currentState(): AuthState =
         if (CredentialStore.hasCredentials()) {
-            AuthState(loggedIn = true, profile = SettingsStore.profile())
+            AuthState(
+                loggedIn = true,
+                profile = SettingsStore.profile(),
+                firstConnexion = SettingsStore.firstConnexion,
+            )
         } else {
             AuthState(loggedIn = false)
         }

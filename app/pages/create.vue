@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useAnalyseRequestForm } from '~/composables/useAnalyseRequestForm'
+import { analyseRequestErrorKey, syncErrorKey } from '~/utils/analyse-request'
 
 const isReady = ref(false)
 const ionRouter = useIonRouter()
+const { t } = useI18n()
 const toast = useToast()
 const { reset, submit } = useAnalyseRequestForm()
 const saving = ref(false)
@@ -18,20 +20,20 @@ const save = async () => {
     const request = await submit()
     if (request.status === 'SYNCED') {
       toast.add({
-        title: 'Demande envoyée au laboratoire',
-        description: 'Elle est enregistrée côté serveur.',
+        title: t('toast.requestSent.title'),
+        description: t('toast.requestSent.description'),
         color: 'success',
       })
     } else if (request.status === 'FAIL') {
       toast.add({
-        title: 'Demande enregistrée, mais refusée à l’envoi',
-        description: request.syncError ?? 'Corrigez la demande avant de réessayer.',
+        title: t('toast.requestRejected.title'),
+        description: t(syncErrorKey(request.syncError)),
         color: 'warning',
       })
     } else {
       toast.add({
-        title: 'Demande enregistrée',
-        description: 'La demande a bien été enregistrée',
+        title: t('toast.requestSaved.title'),
+        description: t('toast.requestSaved.description'),
         color: 'info',
       })
     }
@@ -39,9 +41,8 @@ const save = async () => {
   } catch (error) {
     // Ici la demande n'est pas en base : rien n'a été enregistré.
     toast.add({
-      title: 'Enregistrement impossible',
-      description: (error as { message?: string })?.message
-        ?? "La demande n'a pas pu être enregistrée. Réessayez.",
+      title: t('toast.saveFailed.title'),
+      description: t(analyseRequestErrorKey(error)),
       color: 'error',
     })
   } finally {
@@ -58,7 +59,7 @@ const save = async () => {
           <ion-back-button @click="goBack" :icon="ioniconsArrowBack" text="" />
         </ion-buttons>
         <ion-title>
-          <span class="text-lg text-primary font-semibold">Nouvelle demande</span>
+          <span class="text-lg text-primary font-semibold">{{ t('app.newRequest') }}</span>
         </ion-title>
       </ion-toolbar>
     </ion-header>
@@ -66,7 +67,7 @@ const save = async () => {
     <ion-content class="ion-padding">
       <analyse-steps-card @ready="isReady = $event" />
       <div class="mx-auto w-full max-w-md">
-        <UButton label="Enregistrer la demande" color="primary" size="md" block v-show="isReady"
+        <UButton :label="t('app.saveRequest')" color="primary" size="md" block v-show="isReady"
           :loading="saving" :disabled="saving" @click="save" />
       </div>
     </ion-content>

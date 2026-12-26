@@ -1,39 +1,41 @@
 import * as v from 'valibot'
 import type { AnalyseRequest } from '~/types/analyse-request'
 
+type Translate = (key: string) => string
+
 const nullableText = v.pipe(
   v.optional(v.string(), ''),
   v.transform(value => value.trim() || null),
 )
 
-const nullableDate = v.optional(
+const uidList = v.optional(v.array(v.string()), () => [])
+
+const createNullableDate = (t: Translate) => v.optional(
   v.union([
     v.pipe(v.literal(''), v.transform(() => null)),
-    v.pipe(v.string(), v.isoDate('Date invalide (attendu AAAA-MM-JJ).')),
+    v.pipe(v.string(), v.isoDate(t('validation.dateInvalid'))),
   ]),
   '',
 )
 
-const uidList = v.optional(v.array(v.string()), () => [])
-
-const stepOneSchema = v.object({
-  clientUid: v.pipe(v.string(), v.nonEmpty('Le client est obligatoire.')),
+const createStepOneSchema = (t: Translate) => v.object({
+  clientUid: v.pipe(v.string(), v.nonEmpty(t('validation.clientRequired'))),
   clientLabel: nullableText,
-  contactUid: v.pipe(v.string(), v.nonEmpty('Le contact est obligatoire.')),
+  contactUid: v.pipe(v.string(), v.nonEmpty(t('validation.contactRequired'))),
   contactLabel: nullableText,
   ccContactUids: uidList,
   ccEmails: v.pipe(
     nullableText,
     v.check(
       value => value === null || value.split(',').every(email => v.is(v.pipe(v.string(), v.email()), email.trim())),
-      'Liste d\'e-mails invalide (séparer par des virgules).',
+      t('validation.emailsInvalid'),
     ),
   ),
   numberOfSamples: v.optional(
     v.pipe(
-      v.number('Le nombre d\'échantillons doit être un nombre.'),
-      v.integer('Le nombre d\'échantillons doit être entier.'),
-      v.minValue(1, 'Au moins un échantillon est requis.'),
+      v.number(t('validation.samplesNumber')),
+      v.integer(t('validation.samplesInteger')),
+      v.minValue(1, t('validation.samplesMin')),
     ),
     1,
   ),
@@ -42,15 +44,15 @@ const stepOneSchema = v.object({
   composed: v.optional(v.boolean(), false),
 })
 
-const stepTwoSchema = v.object({
+const createStepTwoSchema = (t: Translate) => v.object({
   dateSampled: v.pipe(
     v.string(),
-    v.nonEmpty('La date de prélèvement est obligatoire.'),
-    v.isoDate('Date invalide (attendu AAAA-MM-JJ).'),
+    v.nonEmpty(t('validation.dateSampledRequired')),
+    v.isoDate(t('validation.dateInvalid')),
   ),
   // SENAITE exige SampleType à la création : c'est lui qui détermine les
   // analyses applicables, les contenants et les délais de conservation.
-  sampleTypeUid: v.pipe(v.string(), v.nonEmpty('Le type d\'échantillon est obligatoire.')),
+  sampleTypeUid: v.pipe(v.string(), v.nonEmpty(t('validation.sampleTypeRequired'))),
   sampleTypeLabel: nullableText,
   samplePointUid: nullableText,
   samplePointLabel: nullableText,
@@ -59,7 +61,7 @@ const stepTwoSchema = v.object({
   sampleConditionUid: nullableText,
   containerUid: nullableText,
   preservationUid: nullableText,
-  preservationDate: nullableDate,
+  preservationDate: createNullableDate(t),
   storedByUid: nullableText,
   storageLocationUid: nullableText,
 })
@@ -68,7 +70,6 @@ const stepTwoSchema = v.object({
 const hasAnalysis = (input: { analysisServiceUids: string[], sampleTemplateUid: string | null, analysisProfileUids: string[] }) =>
   !!(input.analysisServiceUids.length || input.sampleTemplateUid || input.analysisProfileUids.length)
 const analysisPaths = [['analysisServiceUids'], ['sampleTemplateUid'], ['analysisProfileUids']] as const
-const analysisMessage = 'Choisir au moins une analyse, un modèle ou un profil.'
 
 const stepThreeFields = v.object({
   analysisServiceUids: uidList,
@@ -78,9 +79,9 @@ const stepThreeFields = v.object({
   publicationSpecificationUid: nullableText,
 })
 
-const stepThreeSchema = v.pipe(
+const createStepThreeSchema = (t: Translate) => v.pipe(
   stepThreeFields,
-  v.forward(v.partialCheck(analysisPaths, hasAnalysis, analysisMessage), ['analysisServiceUids']),
+  v.forward(v.partialCheck(analysisPaths, hasAnalysis, t('validation.analysisRequired')), ['analysisServiceUids']),
 )
 
 const stepFourSchema = v.object({
@@ -97,20 +98,21 @@ const stepFourSchema = v.object({
   internalUse: v.optional(v.boolean(), false),
 })
 
-const analyseRequestSchema = v.pipe(v.object({
-  ...stepOneSchema.entries,
-  ...stepTwoSchema.entries,
-  ...stepThreeFields.entries,
-  ...stepFourSchema.entries,
-}),
-  v.forward(v.partialCheck(analysisPaths, hasAnalysis, analysisMessage), ['analysisServiceUids']),
+const createAnalyseRequestSchema = (t: Translate) => v.pipe(
+  v.object({
+    ...createStepOneSchema(t).entries,
+    ...createStepTwoSchema(t).entries,
+    ...stepThreeFields.entries,
+    ...stepFourSchema.entries,
+  }),
+  v.forward(v.partialCheck(analysisPaths, hasAnalysis, t('validation.analysisRequired')), ['analysisServiceUids']),
 )
 
-export type StepOneState = v.InferInput<typeof stepOneSchema>
-export type StepTwoState = v.InferInput<typeof stepTwoSchema>
-export type StepThreeState = v.InferInput<typeof stepThreeSchema>
+export type StepOneState = v.InferInput<ReturnType<typeof createStepOneSchema>>
+export type StepTwoState = v.InferInput<ReturnType<typeof createStepTwoSchema>>
+export type StepThreeState = v.InferInput<ReturnType<typeof createStepThreeSchema>>
 export type StepFourState = v.InferInput<typeof stepFourSchema>
-export type AnalyseRequestFormState = v.InferInput<typeof analyseRequestSchema>
+export type AnalyseRequestFormState = v.InferInput<ReturnType<typeof createAnalyseRequestSchema>>
 
 const createInitialState = (): AnalyseRequestFormState => ({
   clientUid: '',
@@ -154,10 +156,16 @@ const createInitialState = (): AnalyseRequestFormState => ({
 })
 
 export const useAnalyseRequestForm = () => {
+  const { t } = useI18n()
   const { create } = useAnalyseRequest()
   const state = useState<AnalyseRequestFormState>('analyse-request-form', createInitialState)
   const reset = () => state.value = createInitialState()
   const isStepValid = (schema: v.GenericSchema) => v.is(schema, state.value)
+
+  const stepOneSchema = createStepOneSchema(t)
+  const stepTwoSchema = createStepTwoSchema(t)
+  const stepThreeSchema = createStepThreeSchema(t)
+  const analyseRequestSchema = createAnalyseRequestSchema(t)
 
   /**
    * Seul chemin d'envoi vers Kotlin : `state` porte le type d'entrée du schéma, donc

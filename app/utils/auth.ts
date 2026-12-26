@@ -1,20 +1,20 @@
 import type { LoginErrorCode } from '~/types/auth'
 
-/** Message affiché selon le code renvoyé par AuthPlugin.login (voir AuthPlugin.kt). */
-const loginErrorMessages: Record<LoginErrorCode, string> = {
-  INVALID_CREDENTIALS: "Nom d'utilisateur ou mot de passe incorrect.",
-  INVALID_URL: "Adresse du serveur invalide. Vérifiez l'adresse saisie.",
-  OFFLINE: "Aucune connexion réseau. Vérifiez votre connexion et réessayez.",
-  INVALID_RESPONSE: "Réponse inattendue du serveur. Réessayez plus tard.",
-  SERVER_ERROR: "Le serveur a rencontré une erreur. Réessayez plus tard.",
+/** Clé de traduction selon le code renvoyé par AuthPlugin.login (voir AuthPlugin.kt). */
+const loginErrorKeys: Record<LoginErrorCode, string> = {
+  INVALID_CREDENTIALS: 'errors.login.INVALID_CREDENTIALS',
+  INVALID_URL: 'errors.login.INVALID_URL',
+  OFFLINE: 'errors.login.OFFLINE',
+  INVALID_RESPONSE: 'errors.login.INVALID_RESPONSE',
+  SERVER_ERROR: 'errors.login.SERVER_ERROR',
 }
 
-const loginErrorMessage = (error: unknown): string => {
+const loginErrorKey = (error: unknown): string => {
   const code = (error as { code?: string } | null)?.code
-  if (code && code in loginErrorMessages) {
-    return loginErrorMessages[code as LoginErrorCode]
+  if (code && code in loginErrorKeys) {
+    return loginErrorKeys[code as LoginErrorCode]
   }
-  return "Impossible de se connecter. Réessayez."
+  return 'errors.login.fallback'
 }
 
-export { loginErrorMessages, loginErrorMessage }
+export { loginErrorKeys, loginErrorKey }

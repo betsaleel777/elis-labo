@@ -13,6 +13,29 @@ import kotlinx.serialization.json.Json
 
 enum class SyncStatus {PENDING, SYNCED, FAIL}
 
+/**
+ * Raison d'un envoi non abouti, stockée telle quelle dans `sync_error` et rendue au
+ * web dans `syncError`. C'est un code, jamais une phrase : la traduction est faite
+ * côté front (voir app/utils/analyse-request.ts), pour n'avoir qu'un seul endroit à
+ * tenir à jour quand l'application passera en multilingue.
+ */
+enum class SyncErrorCode {
+    /** Pas de réseau au moment de l'envoi : la ligne reste en attente. */
+    OFFLINE,
+    /** Session expirée côté serveur : la ligne reste en attente. */
+    UNAUTHORIZED,
+    /** 5xx : la ligne reste en attente, un renvoi peut aboutir. */
+    SERVER_ERROR,
+    /** Déjà envoyée ou déjà en échec : rien à faire. */
+    ALREADY_PROCESSED,
+    /** Le client de la demande n'est plus en base locale : relancer la mise à jour. */
+    CLIENT_NOT_FOUND,
+    /** Refus définitif : l'adresse enregistrée ne convient pas. */
+    INVALID_URL,
+    /** Refus définitif : le serveur a répondu autre chose que le JSON attendu. */
+    INVALID_RESPONSE,
+}
+
 @Serializable
 data class AnalyseRequest(
     val id: Long,

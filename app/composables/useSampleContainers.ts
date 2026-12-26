@@ -1,6 +1,6 @@
 import { SampleContainerNative } from '~/native'
 import type { SampleContainer } from '~/types/sample-container'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useSampleContainers() {
   const getList = useAsyncData<SampleContainer[]>(
@@ -16,12 +16,12 @@ export function useSampleContainers() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchSampleContainers.execute()
     return fetchSampleContainers.error.value
-      ? errorMessage(fetchSampleContainers.error.value)
+      ? apiErrorKey(fetchSampleContainers.error.value)
       : null
   }
 

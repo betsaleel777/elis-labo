@@ -12,6 +12,7 @@ import com.hybrid.app.plugins.ContactPlugin
 import com.hybrid.app.plugins.LabContactPlugin
 import com.hybrid.app.plugins.SampleConditionPlugin
 import com.hybrid.app.plugins.SampleContainerPlugin
+import com.hybrid.app.plugins.SamplePointPlugin
 import com.hybrid.app.plugins.SamplePreservationPlugin
 import com.hybrid.app.plugins.SampleTypePlugin
 import com.hybrid.app.plugins.SamplingDeviationPlugin
@@ -29,6 +30,7 @@ class MainActivity: BridgeActivity(){
         registerPlugin(LabContactPlugin::class.java)
         registerPlugin(SampleConditionPlugin::class.java)
         registerPlugin(SampleContainerPlugin::class.java)
+        registerPlugin(SamplePointPlugin::class.java)
         registerPlugin(SamplePreservationPlugin::class.java)
         registerPlugin(SampleTypePlugin::class.java)
         registerPlugin(SamplingDeviationPlugin::class.java)

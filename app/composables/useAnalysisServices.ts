@@ -1,6 +1,6 @@
 import { AnalysisServiceNative } from '~/native'
 import type { AnalysisService } from '~/types/analysis-service'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useAnalysisServices() {
   const getList = useAsyncData<AnalysisService[]>(
@@ -16,12 +16,12 @@ export function useAnalysisServices() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchAnalysisServices.execute()
     return fetchAnalysisServices.error.value
-      ? errorMessage(fetchAnalysisServices.error.value)
+      ? apiErrorKey(fetchAnalysisServices.error.value)
       : null
   }
 

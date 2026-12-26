@@ -10,6 +10,7 @@ const emit = defineEmits<{
   error: [hasError: boolean]
 }>()
 const { stepFourSchema, state } = useAnalyseRequestForm()
+const { t } = useI18n()
 const form = useTemplateRef('form')
 const hasErrors = computed(() => (form.value?.errors?.length ?? 0) > 0)
 
@@ -21,21 +22,13 @@ const onComplete = async () => {
   if (await form.value?.validate({ silent: true })) emit('complete')
 }
 
-const priorities = [
-  { label: 'Très haute', value: 1 },
-  { label: 'Haute', value: 2 },
-  { label: 'Normale', value: 3 },
-  { label: 'Basse', value: 4 },
-  { label: 'Très basse', value: 5 }
-]
-const invoiceExclusions = [
-  { label: 'Non', value: false },
-  { label: 'Oui', value: true }
-]
-const batchSubGroups = [
-  { label: 'Sous-groupe A', value: 'sous-groupe-a' },
-  { label: 'Sous-groupe B', value: 'sous-groupe-b' }
-]
+const priorities = computed(() => [
+  { label: t('priority.veryHigh'), value: 1 },
+  { label: t('priority.high'), value: 2 },
+  { label: t('priority.normal'), value: 3 },
+  { label: t('priority.low'), value: 4 },
+  { label: t('priority.veryLow'), value: 5 }
+])
 </script>
 
 <template>
@@ -48,41 +41,39 @@ const batchSubGroups = [
           </ion-button>
         </ion-buttons>
         <ion-title>
-          <span class="text-base font-semibold text-primary">Références et finalisation</span>
+          <span class="text-base font-semibold text-primary">{{ t('steps.references.title') }}</span>
         </ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content class="ion-padding">
       <UForm ref="form" :schema="stepFourSchema" :state="state" class="flex flex-col gap-4">
-        <UFormField name="clientOrderNumber" label="Numéro de commande du client"
-          description="Numéro de commande côté client pour cette demande.">
-          <UInput v-model="state.clientOrderNumber" type="text" placeholder="Numéro de commande" class="w-full" />
+        <UFormField name="clientOrderNumber" :label="t('fields.clientOrderNumber.label')"
+          :description="t('fields.clientOrderNumber.description')">
+          <UInput v-model="state.clientOrderNumber" type="text" :placeholder="t('fields.clientOrderNumber.placeholder')" class="w-full" />
         </UFormField>
 
-        <UFormField name="clientReference" label="Référence client" description="Référence côté client pour cette demande.">
-          <UInput v-model="state.clientReference" type="text" placeholder="Référence" class="w-full" />
+        <UFormField name="clientReference" :label="t('fields.clientReference.label')" :description="t('fields.clientReference.description')">
+          <UInput v-model="state.clientReference" type="text" :placeholder="t('fields.clientReference.placeholder')" class="w-full" />
         </UFormField>
 
-        <UFormField name="priority" label="Priorité">
-          <SelectField v-model="state.priority" :items="priorities" title="Priorité" placeholder="Choisir une priorité" :clearable="false" />
+        <UFormField name="priority" :label="t('fields.priority.label')">
+          <SelectField v-model="state.priority" :items="priorities" :title="t('fields.priority.label')"
+            :placeholder="t('fields.priority.placeholder')" :clearable="false" />
         </UFormField>
 
-        <UFormField name="excludeFromInvoice" label="Exclus de la facture" description="Les analyses doivent-elles être exclues de la facture ?">
-          <SelectField v-model="state.excludeFromInvoice" :items="invoiceExclusions" title="Exclus de la facture" placeholder="Choisir une option" :clearable="false" />
+        <UFormField name="remarks" :label="t('fields.remarks.label')" :description="t('fields.remarks.description')">
+          <UTextarea v-model="state.remarks" :rows="4" :placeholder="t('fields.remarks.placeholder')" class="w-full" />
         </UFormField>
 
-        <UFormField name="batchSubGroupUid" label="Batch Sub-group" description="Sous-groupe de lot assigné à cette demande.">
-          <SelectField v-model="state.batchSubGroupUid" :items="batchSubGroups" title="Batch Sub-group" placeholder="Choisir un sous-groupe" />
-        </UFormField>
-
-        <UFormField name="remarks" label="Remarques" description="Remarques et commentaires pour cette demande.">
-          <UTextarea v-model="state.remarks" :rows="4" placeholder="Remarques…" class="w-full" />
+        <UFormField name="excludeFromInvoice">
+          <UCheckbox v-model="state.excludeFromInvoice" :label="t('fields.excludeFromInvoice.label')"
+            :description="t('fields.excludeFromInvoice.description')" />
         </UFormField>
 
         <UFormField name="internalUse">
-          <UCheckbox v-model="state.internalUse" label="Usage interne"
-            description="Réserve l'échantillon pour un usage interne: accessible uniquement par le personnel du laboratoire, non par les clients." />
+          <UCheckbox v-model="state.internalUse" :label="t('fields.internalUse.label')"
+            :description="t('fields.internalUse.description')" />
         </UFormField>
       </UForm>
     </ion-content>
@@ -90,8 +81,8 @@ const batchSubGroups = [
     <ion-footer class="ion-no-border">
       <ion-toolbar>
         <div class="flex gap-2 px-4 pb-2">
-          <UButton label="Précédent" color="neutral" variant="subtle" block @click="emit('previous')" />
-          <UButton label="Terminer" color="primary" block :disabled="hasErrors" @click="onComplete" />
+          <UButton :label="t('common.previous')" color="neutral" variant="subtle" block @click="emit('previous')" />
+          <UButton :label="t('common.finish')" color="primary" block :disabled="hasErrors" @click="onComplete" />
         </div>
       </ion-toolbar>
     </ion-footer>

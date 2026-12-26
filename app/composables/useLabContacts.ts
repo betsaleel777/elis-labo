@@ -1,6 +1,6 @@
 import { LabContactNative } from '~/native'
 import type { LabContact } from '~/types/lab-contact'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useLabContacts() {
   const getList = useAsyncData<LabContact[]>(
@@ -16,12 +16,12 @@ export function useLabContacts() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchLabContacts.execute()
     return fetchLabContacts.error.value
-      ? errorMessage(fetchLabContacts.error.value)
+      ? apiErrorKey(fetchLabContacts.error.value)
       : null
   }
 

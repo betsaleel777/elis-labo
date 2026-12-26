@@ -11,6 +11,7 @@ interface UserProfile {
 interface AuthState {
   loggedIn: boolean
   profile?: UserProfile | null
+  firstConnexion: boolean
 }
 
 /** Codes portés par `err.code` quand `login` est rejeté (voir AuthPlugin.kt). */

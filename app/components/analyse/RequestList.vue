@@ -3,6 +3,7 @@ import { useAnalyseRequest } from '~/composables/useAnalyseRequest'
 import { syncStatusBadge } from '~/utils'
 
 const { getList } = useAnalyseRequest()
+const { t } = useI18n()
 
 onMounted(() => {
   getList.execute()
@@ -15,17 +16,17 @@ const hasError = computed(() => Boolean(getList.error.value))
 const empty = computed(() => hasError.value
   ? {
       icon: ioniconsAlertCircleOutline,
-      title: 'Liste indisponible',
-      description: 'Les demandes enregistrées n\'ont pas pu être lues.',
+      title: t('list.errorTitle'),
+      description: t('errors.analyseRequest.LIST_FAILED'),
     }
   : {
       icon: ioniconsFileTrayOutline,
-      title: 'Aucune demande d\'analyse',
-      description: 'Créez une première demande pour la voir apparaître ici.',
+      title: t('list.emptyTitle'),
+      description: t('list.emptyDescription'),
     })
 
 const title = (analyse: typeof analyses.value[number]) =>
-  analyse.clientSampleId || analyse.clientLabel || `Demande #${analyse.id}`
+  analyse.clientSampleId || analyse.clientLabel || t('list.requestFallback', { id: analyse.id })
 </script>
 
 <template>
@@ -55,7 +56,7 @@ const title = (analyse: typeof analyses.value[number]) =>
           </span>
         </div>
         <UBadge :color="syncStatusBadge[analyse.status].color" variant="subtle" class="shrink-0"
-          :label="syncStatusBadge[analyse.status].label" />
+          :label="t(`syncStatus.${analyse.status}`)" />
       </div>
     </UPageCard>
   </u-page-list>

@@ -30,15 +30,19 @@
 }
 
 @layer base {
-  /*
-   * loading.md.css applique `box-shadow: 0 16px 20px rgba(0, 0, 0, .4)` au
-   * wrapper : une ombre d'élévation d'ancienne génération, bien trop lourde.
-   *
-   * !important comme ci-dessus : Stencil injecte les styles de composants au
-   * runtime dans une balise <style> sans couche, et une règle non-couchée
-   * l'emporte sur @layer base quel que soit l'ordre déclaré.
-   */
+  :root {
+    --app-overlay-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  }
+
+  ion-modal,
+  ion-popover,
+  ion-toast,
+  ion-picker {
+    --box-shadow: var(--app-overlay-shadow);
+  }
+
+  ion-alert .alert-wrapper,
   ion-loading .loading-wrapper {
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15) !important;
+    box-shadow: var(--app-overlay-shadow) !important;
   }
 }

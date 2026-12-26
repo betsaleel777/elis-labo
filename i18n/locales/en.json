@@ -1,0 +1,282 @@
+{
+  "app": {
+    "title": "Analysis requests",
+    "newRequest": "New request",
+    "saveRequest": "Save request",
+    "downloading": "Downloading data…",
+    "exitTitle": "Exit the application",
+    "exitMessage": "Do you really want to exit the application?",
+    "exitConfirm": "Exit"
+  },
+  "menu": {
+    "settingsOnline": "Settings, online",
+    "settingsOffline": "Settings, offline",
+    "online": "Online",
+    "offline": "Offline",
+    "guest": "Guest",
+    "darkMode": "Dark mode",
+    "language": "Language",
+    "updateData": "Update data",
+    "logout": "Sign out"
+  },
+  "list": {
+    "emptyTitle": "No analysis request",
+    "emptyDescription": "Create a first request to see it appear here.",
+    "errorTitle": "List unavailable",
+    "requestFallback": "Request #{id}"
+  },
+  "syncStatus": {
+    "PENDING": "Pending",
+    "SYNCED": "Sent",
+    "FAIL": "Failed"
+  },
+  "toast": {
+    "loginSuccess": "Signed in",
+    "loginFailed": "Could not sign in",
+    "logoutFailed": "Could not sign out",
+    "dataNotDownloaded": "Data not downloaded",
+    "requestSent": {
+      "title": "Request sent to the laboratory",
+      "description": "It is saved on the server."
+    },
+    "requestRejected": {
+      "title": "Request saved, but rejected on sending"
+    },
+    "requestSaved": {
+      "title": "Request saved",
+      "description": "The request has been saved."
+    },
+    "saveFailed": {
+      "title": "Could not save"
+    }
+  },
+  "common": {
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "search": "Search…",
+    "none": "None",
+    "noResults": "No results",
+    "noOptions": "No option available"
+  },
+  "auth": {
+    "subtitle": "Sign in to access your laboratory",
+    "submit": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "url": "Server address",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "steps": {
+    "clientSample": {
+      "title": "Client and sample",
+      "description": "Client details and sample identification"
+    },
+    "sampling": {
+      "title": "Sampling and preservation",
+      "description": "Sampling and preservation conditions"
+    },
+    "analyses": {
+      "title": "Analyses",
+      "description": "Analysis selection and results"
+    },
+    "references": {
+      "title": "References and completion",
+      "description": "Record references and final validation"
+    }
+  },
+  "fields": {
+    "client": {
+      "label": "Client",
+      "description": "Select the client for this sample.",
+      "placeholder": "Choose a client"
+    },
+    "contact": {
+      "label": "Contact",
+      "description": "Select the primary contact for this sample.",
+      "placeholder": "Choose a contact"
+    },
+    "ccContacts": {
+      "label": "CC contacts",
+      "description": "Contacts copied on email notifications.",
+      "placeholder": "Choose contacts"
+    },
+    "ccEmails": {
+      "label": "Email addresses",
+      "description": "Additional email addresses to notify in copy."
+    },
+    "numberOfSamples": {
+      "label": "Number of samples",
+      "description": "Number of samples to create with the details provided."
+    },
+    "clientSampleId": {
+      "label": "Client sample ID",
+      "description": "Sample identifier on the client side.",
+      "placeholder": "Client identifier"
+    },
+    "composed": {
+      "label": "Composed"
+    },
+    "dateSampled": {
+      "label": "Sampling date",
+      "description": "Date on which the sample was collected."
+    },
+    "sampleType": {
+      "label": "Sample type",
+      "description": "Nature of the collected sample.",
+      "placeholder": "Choose a type"
+    },
+    "samplePoint": {
+      "label": "Sample point",
+      "description": "Place where the sample was collected.",
+      "placeholder": "Choose a point"
+    },
+    "samplingDeviation": {
+      "label": "Sampling deviation",
+      "description": "Deviation observed from the sampling protocol.",
+      "placeholder": "Choose a deviation"
+    },
+    "environmentalConditions": {
+      "label": "Environmental conditions",
+      "description": "Environmental conditions during sampling.",
+      "placeholder": "Temperature, weather, …"
+    },
+    "sampleCondition": {
+      "label": "Sample condition",
+      "description": "Condition of the sample.",
+      "placeholder": "Choose a condition"
+    },
+    "container": {
+      "label": "Container",
+      "description": "Select a container for this sample.",
+      "placeholder": "Choose a container"
+    },
+    "preservation": {
+      "label": "Preservation",
+      "description": "Select the preservation required for this sample.",
+      "placeholder": "Choose a preservation"
+    },
+    "preservationDate": {
+      "label": "Preservation date",
+      "description": "Date the sample was preserved."
+    },
+    "storedBy": {
+      "label": "Stored by",
+      "description": "Person who stored the sample.",
+      "placeholder": "Choose a person"
+    },
+    "storageLocation": {
+      "label": "Storage location",
+      "description": "Place where the sample is stored.",
+      "placeholder": "Choose a location"
+    },
+    "analysisServices": {
+      "label": "Lab analyses",
+      "description": "Select the analyses to perform.",
+      "placeholder": "Choose analyses"
+    },
+    "analysisProfiles": {
+      "label": "Analysis profiles",
+      "description": "Select analysis profiles for this sample.",
+      "placeholder": "Choose profiles"
+    },
+    "analysisSpecification": {
+      "label": "Analysis specification",
+      "description": "Select an analysis specification for this sample.",
+      "placeholder": "Choose a specification"
+    },
+    "publicationSpecification": {
+      "label": "Publication specification",
+      "description": "Analysis specification to use in the publication report.",
+      "placeholder": "Choose a specification"
+    },
+    "clientOrderNumber": {
+      "label": "Client order number",
+      "description": "Order number on the client side for this request.",
+      "placeholder": "Order number"
+    },
+    "clientReference": {
+      "label": "Client reference",
+      "description": "Reference on the client side for this request.",
+      "placeholder": "Reference"
+    },
+    "priority": {
+      "label": "Priority",
+      "placeholder": "Choose a priority"
+    },
+    "remarks": {
+      "label": "Remarks",
+      "description": "Remarks and comments for this request.",
+      "placeholder": "Remarks…"
+    },
+    "excludeFromInvoice": {
+      "label": "Exclude from invoice",
+      "description": "The analyses in this request will not be invoiced."
+    },
+    "internalUse": {
+      "label": "Internal use",
+      "description": "Reserves the sample for internal use: accessible only to laboratory staff, not to clients."
+    }
+  },
+  "validation": {
+    "usernameRequired": "Username is required.",
+    "passwordRequired": "Password is required.",
+    "urlRequired": "Server address is required.",
+    "clientRequired": "Client is required.",
+    "contactRequired": "Contact is required.",
+    "emailsInvalid": "Invalid email list (separate them with commas).",
+    "samplesNumber": "The number of samples must be a number.",
+    "samplesInteger": "The number of samples must be a whole number.",
+    "samplesMin": "At least one sample is required.",
+    "dateSampledRequired": "Sampling date is required.",
+    "dateInvalid": "Invalid date (expected YYYY-MM-DD).",
+    "sampleTypeRequired": "Sample type is required.",
+    "analysisRequired": "Choose at least one analysis, template or profile."
+  },
+  "priority": {
+    "veryHigh": "Very high",
+    "high": "High",
+    "normal": "Normal",
+    "low": "Low",
+    "veryLow": "Very low"
+  },
+  "errors": {
+    "api": {
+      "OFFLINE": "No network connection. You can download them later from “Update data”.",
+      "UNAUTHORIZED": "Credentials rejected by the server. Please sign in again.",
+      "INVALID_URL": "Invalid server address. Check the address you entered.",
+      "INVALID_RESPONSE": "Unexpected response from the server. Try again later.",
+      "SERVER_ERROR": "The server ran into an error. Try again later.",
+      "fallback": "The data could not be downloaded. Try again."
+    },
+    "login": {
+      "INVALID_CREDENTIALS": "Incorrect username or password.",
+      "INVALID_URL": "Invalid server address. Check the address you entered.",
+      "OFFLINE": "No network connection. Check your connection and try again.",
+      "INVALID_RESPONSE": "Unexpected response from the server. Try again later.",
+      "SERVER_ERROR": "The server ran into an error. Try again later.",
+      "fallback": "Could not sign in. Try again."
+    },
+    "sync": {
+      "OFFLINE": "No network connection when the request was sent.",
+      "UNAUTHORIZED": "Session expired. Sign in again, then retry.",
+      "SERVER_ERROR": "The server ran into an error. The request will be sent again later.",
+      "ALREADY_PROCESSED": "This request has already been processed.",
+      "CLIENT_NOT_FOUND": "Client not found locally. Run a data update.",
+      "INVALID_URL": "Invalid server address. Check the address you entered.",
+      "INVALID_RESPONSE": "Unexpected response from the server. Try again later.",
+      "fallback": "Fix the request before trying again."
+    },
+    "analyseRequest": {
+      "INVALID_INPUT": "The request is incomplete or malformed. Check the steps.",
+      "CLIENT_NOT_FOUND": "Client not found locally. Run a data update.",
+      "CLIENT_PATH_MISSING": "Incomplete client record. Run a data update.",
+      "SAVE_FAILED": "The request could not be saved. Try again.",
+      "LIST_FAILED": "The saved requests could not be read.",
+      "fallback": "The request could not be saved. Try again."
+    }
+  }
+}

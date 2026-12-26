@@ -1,6 +1,6 @@
 import { ContactNative } from '~/native'
 import type { Contact } from '~/types/contact'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useContacts() {
   const getList = useAsyncData<Contact[]>(
@@ -16,11 +16,11 @@ export function useContacts() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchContacts.execute()
-    return fetchContacts.error.value ? errorMessage(fetchContacts.error.value) : null
+    return fetchContacts.error.value ? apiErrorKey(fetchContacts.error.value) : null
   }
 
   return {

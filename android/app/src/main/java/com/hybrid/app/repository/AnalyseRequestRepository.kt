@@ -5,6 +5,7 @@ import com.hybrid.app.models.AnalyseRequest
 import com.hybrid.app.models.AnalyseRequestEntity
 import com.hybrid.app.models.AnalyseRequestInput
 import com.hybrid.app.models.AnalyseRequestTable
+import com.hybrid.app.models.SyncErrorCode
 import com.hybrid.app.models.SyncStatus
 import com.hybrid.app.models.toAnalyseRequest
 import com.hybrid.app.models.toPayload
@@ -18,13 +19,16 @@ import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.Json
 import kotlin.time.Clock
 
-/** Issue d'un envoi, pour le compte rendu rendu au web. */
+/**
+ * Issue d'un envoi, pour le compte rendu rendu au web. Les raisons sont des codes
+ * (`SyncErrorCode`), pas des phrases : c'est le front qui les traduit.
+ */
 sealed interface SyncOutcome {
     data class Sent(val remoteUid: String, val remoteId: String) : SyncOutcome
     /** Rien envoyé, la ligne reste en attente : hors ligne, erreur serveur, session expirée. */
-    data class Postponed(val reason: String) : SyncOutcome
+    data class Postponed(val reason: SyncErrorCode) : SyncOutcome
     /** Refus définitif : la ligne passe en échec, l'utilisateur doit corriger. */
-    data class Failed(val reason: String) : SyncOutcome
+    data class Failed(val reason: SyncErrorCode) : SyncOutcome
     data object NotFound : SyncOutcome
 }
 
@@ -107,15 +111,15 @@ object AnalyseRequestRepository {
      * reste en attente et sera reprise au prochain appel.
      */
     fun sync(id: Long): SyncOutcome {
-        if (!isOnline()) return SyncOutcome.Postponed("Aucune connexion réseau")
+        if (!isOnline()) return SyncOutcome.Postponed(SyncErrorCode.OFFLINE)
 
         val request = byId(id) ?: return SyncOutcome.NotFound
         if (request.status != SyncStatus.PENDING) {
-            return SyncOutcome.Postponed("Demande déjà traitée")
+            return SyncOutcome.Postponed(SyncErrorCode.ALREADY_PROCESSED)
         }
 
         val client = ClientRepository.byUid(request.clientUid)
-            ?: return SyncOutcome.Failed("Client introuvable en local : relancer la mise à jour des données")
+            ?: return SyncOutcome.Failed(SyncErrorCode.CLIENT_NOT_FOUND)
 
         return when (val result = ApiClient.createAnalysisRequest(request.toPayload(client.path))) {
             is ApiResult.Ok -> {
@@ -123,12 +127,12 @@ object AnalyseRequestRepository {
                 SyncOutcome.Sent(result.value.uid, result.value.id)
             }
             // Transitoires : la ligne reste en attente, rien n'est marqué.
-            ApiResult.Offline -> SyncOutcome.Postponed("Aucune connexion réseau")
-            ApiResult.Unauthorized -> SyncOutcome.Postponed("Session expirée, se reconnecter")
-            is ApiResult.ServerError -> SyncOutcome.Postponed("Erreur serveur (${result.code})")
+            ApiResult.Offline -> SyncOutcome.Postponed(SyncErrorCode.OFFLINE)
+            ApiResult.Unauthorized -> SyncOutcome.Postponed(SyncErrorCode.UNAUTHORIZED)
+            is ApiResult.ServerError -> SyncOutcome.Postponed(SyncErrorCode.SERVER_ERROR)
             // Définitifs : le corps posté ne convient pas, un renvoi n'y changerait rien.
-            ApiResult.InvalidUrl -> markFailed(id, "Adresse du serveur invalide")
-            ApiResult.InvalidResponse -> markFailed(id, "Réponse inattendue du serveur")
+            ApiResult.InvalidUrl -> markFailed(id, SyncErrorCode.INVALID_URL)
+            ApiResult.InvalidResponse -> markFailed(id, SyncErrorCode.INVALID_RESPONSE)
         }
     }
 
@@ -149,12 +153,12 @@ object AnalyseRequestRepository {
         ) { where { AnalyseRequestTable.id eq id } }
     }
 
-    private fun markFailed(id: Long, reason: String): SyncOutcome {
+    private fun markFailed(id: Long, reason: SyncErrorCode): SyncOutcome {
         db.autocommit {
             AnalyseRequestTable.update(
                 AnalyseRequestEntity().apply {
                     status = SyncStatus.FAIL.name.lowercase()
-                    syncError = reason
+                    syncError = reason.name
                     updatedAt = Clock.System.now().toLocalDateTime(TimeZone.UTC)
                 }
             ) { where { AnalyseRequestTable.id eq id } }

@@ -8,6 +8,7 @@ import { useSelectModal, type SelectOption, type SelectValue } from '~/composabl
  * l'en-tête au lieu de passer derrière, comme le faisait le popover.
  */
 const { isOpen, request, close } = useSelectModal()
+const { t } = useI18n()
 
 const query = ref('')
 /** Miroir local de la sélection : la valeur du champ appelant n'est pas relue après coup. */
@@ -81,7 +82,7 @@ const onDismiss = () => {
 
       <ion-toolbar>
         <div class="px-4 pb-2">
-          <UInput v-model="query" size="xl" class="w-full" placeholder="Rechercher…">
+          <UInput v-model="query" size="xl" class="w-full" :placeholder="t('common.search')">
             <template #leading>
               <ion-icon :icon="ioniconsSearchOutline" />
             </template>
@@ -94,7 +95,7 @@ const onDismiss = () => {
       <button v-if="showClearRow" type="button"
         class="ion-activatable relative flex min-h-12 w-full items-center gap-3 border-b border-default px-4 py-3 text-left text-muted"
         @click="clear()">
-        <span class="flex-1">Aucun</span>
+        <span class="flex-1">{{ t('common.none') }}</span>
         <ion-ripple-effect />
       </button>
 
@@ -107,14 +108,14 @@ const onDismiss = () => {
       </button>
 
       <p v-if="!filtered.length" class="p-8 text-center text-muted">
-        {{ query ? 'Aucun résultat' : 'Aucune option disponible' }}
+        {{ query ? t('common.noResults') : t('common.noOptions') }}
       </p>
     </ion-content>
 
     <ion-footer v-if="request?.multiple" class="ion-no-border">
       <ion-toolbar>
         <div class="px-4 pb-2">
-          <UButton label="Confirmer" color="primary" block @click="close()" />
+          <UButton :label="t('common.confirm')" color="primary" block @click="close()" />
         </div>
       </ion-toolbar>
     </ion-footer>

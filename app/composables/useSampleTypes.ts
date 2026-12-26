@@ -1,6 +1,6 @@
 import { SampleTypeNative } from '~/native'
 import type { SampleType } from '~/types/sample-type'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useSampleTypes() {
   const getList = useAsyncData<SampleType[]>(
@@ -16,11 +16,11 @@ export function useSampleTypes() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchSampleTypes.execute()
-    return fetchSampleTypes.error.value ? errorMessage(fetchSampleTypes.error.value) : null
+    return fetchSampleTypes.error.value ? apiErrorKey(fetchSampleTypes.error.value) : null
   }
 
   return {

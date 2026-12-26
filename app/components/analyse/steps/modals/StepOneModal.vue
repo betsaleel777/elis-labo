@@ -11,6 +11,7 @@ const emit = defineEmits<{
   error: [hasError: boolean]
 }>()
 const { stepOneSchema, state } = useAnalyseRequestForm()
+const { t } = useI18n()
 const form = useTemplateRef('form')
 const hasErrors = computed(() => (form.value?.errors?.length ?? 0) > 0)
 
@@ -28,7 +29,6 @@ const {getList: getListContact} = useContacts()
 
 const clients = computed(() => getListClient.data.value.map(c => ({ label: c.title, value: c.uid })))
 const contacts = computed(() => getListContact.data.value.map(c => ({ label: c.title, value: c.uid })))
-const primarySamples = [{ label: 'ECH-0001', value: 'ech-0001' }, { label: 'ECH-0002', value: 'ech-0002' }]
 
 watch(() => state.value.clientUid, uid => state.value.clientLabel = clients.value.find(c => c.value === uid)?.label)
 watch(() => state.value.contactUid, uid => state.value.contactLabel = contacts.value.find(c => c.value === uid)?.label)
@@ -52,45 +52,43 @@ watch(() => props.isOpen, open => {
           </ion-button>
         </ion-buttons>
         <ion-title>
-          <span class="text-base font-semibold text-primary">Client et échantillon</span>
+          <span class="text-base font-semibold text-primary">{{ t('steps.clientSample.title') }}</span>
         </ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content class="ion-padding">
       <UForm ref="form" :schema="stepOneSchema" :state="state" class="flex flex-col gap-4">
-        <UFormField name="clientUid" label="Client" required description="Sélectionner le client pour cet échantillon.">
-          <SelectField v-model="state.clientUid" :items="clients" title="Client" placeholder="Choisir un client" :clearable="false" />
+        <UFormField name="clientUid" :label="t('fields.client.label')" required :description="t('fields.client.description')">
+          <SelectField v-model="state.clientUid" :items="clients" :title="t('fields.client.label')"
+            :placeholder="t('fields.client.placeholder')" :clearable="false" />
         </UFormField>
 
-        <UFormField name="contactUid" label="Contact" required description="Sélectionner le contact principal pour cet échantillon.">
-          <SelectField v-model="state.contactUid" :items="contacts" title="Contact" placeholder="Choisir un contact" :clearable="false" />
+        <UFormField name="contactUid" :label="t('fields.contact.label')" required :description="t('fields.contact.description')">
+          <SelectField v-model="state.contactUid" :items="contacts" :title="t('fields.contact.label')"
+            :placeholder="t('fields.contact.placeholder')" :clearable="false" />
         </UFormField>
 
-        <UFormField name="ccContactUids" label="CC Contact" description="Contacts en copie des notifications par e-mail.">
-          <MultiSelectField v-model="state.ccContactUids" :items="contacts" title="CC Contact" placeholder="Choisir des contacts" />
+        <UFormField name="ccContactUids" :label="t('fields.ccContacts.label')" :description="t('fields.ccContacts.description')">
+          <MultiSelectField v-model="state.ccContactUids" :items="contacts" :title="t('fields.ccContacts.label')"
+            :placeholder="t('fields.ccContacts.placeholder')" />
         </UFormField>
 
-        <UFormField name="ccEmails" label="Emails" description="Adresses e-mail supplémentaires à notifier en copie.">
+        <UFormField name="ccEmails" :label="t('fields.ccEmails.label')" :description="t('fields.ccEmails.description')">
           <UInput v-model="state.ccEmails" type="text" placeholder="nom@exemple.com, autre@exemple.com" class="w-full" />
         </UFormField>
 
-        <UFormField name="numberOfSamples" label="Nombre d'échantillons"
-          description="Nombre d'échantillons à créer avec les informations fournies.">
+        <UFormField name="numberOfSamples" :label="t('fields.numberOfSamples.label')"
+          :description="t('fields.numberOfSamples.description')">
           <UInputNumber v-model="state.numberOfSamples" :min="1" placeholder="1" class="w-full" />
         </UFormField>
 
-        <UFormField name="clientSampleId" label="ID échantillon du client" description="Identifiant de l'échantillon côté client.">
-          <UInput v-model="state.clientSampleId" type="text" placeholder="Identifiant client" class="w-full" />
-        </UFormField>
-
-        <UFormField name="primarySampleUid" label="Primary Sample"
-          description="Sélectionner un échantillon pour créer un échantillon secondaire.">
-          <SelectField v-model="state.primarySampleUid" :items="primarySamples" title="Primary Sample" placeholder="Choisir un échantillon" />
+        <UFormField name="clientSampleId" :label="t('fields.clientSampleId.label')" :description="t('fields.clientSampleId.description')">
+          <UInput v-model="state.clientSampleId" type="text" :placeholder="t('fields.clientSampleId.placeholder')" class="w-full" />
         </UFormField>
 
         <UFormField name="composed">
-          <UCheckbox v-model="state.composed" label="Composé" />
+          <UCheckbox v-model="state.composed" :label="t('fields.composed.label')" />
         </UFormField>
       </UForm>
     </ion-content>
@@ -98,8 +96,8 @@ watch(() => props.isOpen, open => {
     <ion-footer class="ion-no-border">
       <ion-toolbar>
         <div class="flex gap-2 px-4 pb-2">
-          <UButton label="Précédent" color="neutral" variant="subtle" block disabled />
-          <UButton label="Suivant" color="primary" block :disabled="hasErrors" @click="onNext" />
+          <UButton :label="t('common.previous')" color="neutral" variant="subtle" block disabled />
+          <UButton :label="t('common.next')" color="primary" block :disabled="hasErrors" @click="onNext" />
         </div>
       </ion-toolbar>
     </ion-footer>

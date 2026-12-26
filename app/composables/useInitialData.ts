@@ -6,6 +6,7 @@ import { useContacts } from '~/composables/useContacts'
 import { useLabContacts } from '~/composables/useLabContacts'
 import { useSampleConditions } from '~/composables/useSampleConditions'
 import { useSampleContainers } from '~/composables/useSampleContainers'
+import { useSamplePoints } from '~/composables/useSamplePoints'
 import { useSamplePreservations } from '~/composables/useSamplePreservations'
 import { useSampleTypes } from '~/composables/useSampleTypes'
 import { useSamplingDeviations } from '~/composables/useSamplingDeviations'
@@ -18,6 +19,7 @@ export function useInitialData() {
   const clients = useClients()
   const contacts = useContacts()
   const sampleTypes = useSampleTypes()
+  const samplePoints = useSamplePoints()
   const samplePreservations = useSamplePreservations()
   const storageLocations = useStorageLocations()
   const sampleConditions = useSampleConditions()
@@ -29,7 +31,7 @@ export function useInitialData() {
   const analysisProfiles = useAnalysisProfiles()
 
   /**
-   * @returns les messages à afficher, un par domaine en échec, sans doublon.
+   * @returns les clés des messages à afficher, une par domaine en échec, sans doublon.
    * Tableau vide si tout a été téléchargé.
    */
   const fetchAll = async (): Promise<string[]> => {
@@ -37,6 +39,7 @@ export function useInitialData() {
       clients.fetchInitialData(),
       contacts.fetchInitialData(),
       sampleTypes.fetchInitialData(),
+      samplePoints.fetchInitialData(),
       samplePreservations.fetchInitialData(),
       storageLocations.fetchInitialData(),
       sampleConditions.fetchInitialData(),
@@ -48,7 +51,7 @@ export function useInitialData() {
       analysisProfiles.fetchInitialData(),
     ])
 
-    // le message d'erreur en evitant les repetitions
+    // les clés en evitant les repetitions
     return [...new Set(messages.filter((message): message is string => message !== null))]
   }
 

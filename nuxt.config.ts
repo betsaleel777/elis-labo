@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: false,
-  modules: ['@nuxtjs/ionic', '@nuxt/ui'],
+  modules: ['@nuxtjs/ionic', '@nuxt/ui', '@nuxtjs/i18n'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: [
@@ -24,4 +24,13 @@ export default defineNuxtConfig({
       utilities: false
     }
   },
+  i18n: {
+    strategy: 'no_prefix',
+    detectBrowserLanguage: false,
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', name: 'English', file: 'en.json' },
+      { code: 'fr', name: 'Français', file: 'fr.json' }
+    ]
+  }
 })

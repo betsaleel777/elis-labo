@@ -2,6 +2,7 @@
 import { useAuthForm } from '~/composables/useAuthForm';
 
 const { state, authSchema, loading, onSubmit } = useAuthForm()
+const { t } = useI18n()
 const form = useTemplateRef('form')
 const hasErrors = computed(() => (form.value?.errors?.length ?? 0) > 0)
 const showPassword = ref(false)
@@ -18,11 +19,11 @@ const showPassword = ref(false)
           </div>
           <div>
             <h1 class="text-2xl font-semibold text-highlighted">ElisLab</h1>
-            <p class="mt-1 text-sm text-muted">Connectez-vous pour accéder à votre laboratoire</p>
+            <p class="mt-1 text-sm text-muted">{{ t('auth.subtitle') }}</p>
           </div>
         </div>
         <UForm ref="form" :schema="authSchema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
-          <UFormField name="username" label="Nom d'utilisateur" required>
+          <UFormField name="username" :label="t('auth.username')" required>
             <UInput
               v-model="state.username"
               type="text"
@@ -39,7 +40,7 @@ const showPassword = ref(false)
             </UInput>
           </UFormField>
 
-          <UFormField name="password" label="Mot de passe" required>
+          <UFormField name="password" :label="t('auth.password')" required>
             <UInput
               v-model="state.password"
               :type="showPassword ? 'text' : 'password'"
@@ -53,7 +54,7 @@ const showPassword = ref(false)
                   color="neutral"
                   variant="link"
                   size="sm"
-                  :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                  :aria-label="showPassword ? t('auth.hidePassword') : t('auth.showPassword')"
                   :aria-pressed="showPassword"
                   @click="showPassword = !showPassword"
                 >
@@ -63,12 +64,12 @@ const showPassword = ref(false)
             </UInput>
           </UFormField>
 
-          <UFormField name="url" label="Adresse du serveur" required>
+          <UFormField name="url" :label="t('auth.url')" required>
             <UInput
               v-model="state.url"
               type="text"
               inputmode="url"
-              placeholder="mondomaine.com/lobakro"
+              placeholder="mondomaine.com/laboyakro"
               autocapitalize="none"
               :autocorrect="false"
               size="xl"
@@ -82,7 +83,7 @@ const showPassword = ref(false)
 
           <u-button class="mt-2" type="submit" color="primary" size="lg" block :disabled="hasErrors" :loading="loading">
             <ion-icon :icon="ioniconsLogInSharp" class="text-lg" />
-            Se connecter
+            {{ t('auth.submit') }}
           </u-button>
         </UForm>
       </div>

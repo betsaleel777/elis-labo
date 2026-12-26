@@ -2,14 +2,16 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 import * as v from 'valibot'
 import { AuthNative } from '~/native'
 import { useAuthState } from '~/composables/useAuthState'
-import { loginErrorMessage } from '~/utils/auth'
+import { loginErrorKey } from '~/utils/auth'
 
-const authSchema = v.object({
-  username: v.pipe(v.string(), v.nonEmpty("Le nom d'utilisateur est obligatoire")),
-  password: v.pipe(v.string(), v.nonEmpty("Le mot de passe est obligatoire")),
-  url: v.pipe(v.string(), v.nonEmpty("L'adresse du serveur est obligatoire"))
+type Translate = (key: string) => string
+
+const createAuthSchema = (t: Translate) => v.object({
+  username: v.pipe(v.string(), v.nonEmpty(t('validation.usernameRequired'))),
+  password: v.pipe(v.string(), v.nonEmpty(t('validation.passwordRequired'))),
+  url: v.pipe(v.string(), v.nonEmpty(t('validation.urlRequired')))
 })
-export type Credentials = v.InferInput<typeof authSchema>
+export type Credentials = v.InferInput<ReturnType<typeof createAuthSchema>>
 const createInitialState = (): Credentials => ({
   username:'',
   password:'',
@@ -20,6 +22,8 @@ export const useAuthForm = () => {
   const reset = () => state.value = createInitialState()
   const isValid = (schema: v.GenericSchema) => v.is(schema, state.value)
   const loading = ref(false)
+  const { t } = useI18n()
+  const authSchema = createAuthSchema(t)
   const toast = useToast()
   const ionRouter = useIonRouter()
   const { refreshAuth } = useAuthState()
@@ -30,15 +34,15 @@ export const useAuthForm = () => {
       await AuthNative.login(event.data)
       await refreshAuth() // pour aller recupérer les informations de profile de l'utilisateur qui vient de se connecter
       toast.add({
-        title: 'Connexion réussie',
+        title: t('toast.loginSuccess'),
         color: 'success',
       })
       reset()
       ionRouter.push('/')
     } catch (error) {
       toast.add({
-        title: 'Connexion impossible',
-        description: loginErrorMessage(error),
+        title: t('toast.loginFailed'),
+        description: t(loginErrorKey(error)),
         color: 'error',
       })
     } finally {

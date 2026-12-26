@@ -12,10 +12,12 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^8.6.2",
     "@capacitor/network": "^9.0.2",
     "@capacitor/preferences": "^9.0.2",
     "@nuxt/ui": "4.13.0",
+    "@nuxtjs/i18n": "10.8.0",
     "@nuxtjs/ionic": "1.0.2",
     "@tiptap/core": "^3.34.0",
     "@tiptap/extension-bubble-menu": "^3.34.0",

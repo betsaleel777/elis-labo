@@ -1,6 +1,6 @@
 import { SampleConditionNative } from '~/native'
 import type { SampleCondition } from '~/types/sample-condition'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useSampleConditions() {
   const getList = useAsyncData<SampleCondition[]>(
@@ -16,12 +16,12 @@ export function useSampleConditions() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchSampleConditions.execute()
     return fetchSampleConditions.error.value
-      ? errorMessage(fetchSampleConditions.error.value)
+      ? apiErrorKey(fetchSampleConditions.error.value)
       : null
   }
 

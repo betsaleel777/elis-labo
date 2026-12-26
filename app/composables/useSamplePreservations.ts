@@ -1,6 +1,6 @@
 import { SamplePreservationNative } from '~/native'
 import type { SamplePreservation } from '~/types/sample-preservation'
-import { errorMessage } from '~/utils/api'
+import { apiErrorKey } from '~/utils/api'
 
 export function useSamplePreservations() {
   const getList = useAsyncData<SamplePreservation[]>(
@@ -16,12 +16,12 @@ export function useSamplePreservations() {
 
   /**
    * Téléchargement initial, à lancer juste après une connexion réussie.
-   * @returns le message à afficher, ou null si le téléchargement a réussi.
+   * @returns la clé du message à afficher, ou null si le téléchargement a réussi.
    */
   const fetchInitialData = async (): Promise<string | null> => {
     await fetchSamplePreservations.execute()
     return fetchSamplePreservations.error.value
-      ? errorMessage(fetchSamplePreservations.error.value)
+      ? apiErrorKey(fetchSamplePreservations.error.value)
       : null
   }
 

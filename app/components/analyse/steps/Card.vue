@@ -10,17 +10,18 @@ type StepStatus = keyof typeof statusConfig
 
 interface Step {
   id: number
-  title: string
-  description: string
+  key: string
   icon: string
   status: StepStatus
 }
 
+const { t } = useI18n()
+
 const steps = ref<Step[]>([
-  { id: 1, title: 'Client et échantillon', description: 'Informations du client et identification de l’échantillon', icon: ioniconsPersonOutline, status: 'neutral' },
-  { id: 2, title: 'Prélèvement et conservation', description: 'Conditions de prélèvement et de conservation', icon: ioniconsEyedropOutline, status: 'neutral' },
-  { id: 3, title: 'Analyses', description: 'Sélection et résultats des analyses', icon: ioniconsFlaskOutline, status: 'neutral' },
-  { id: 4, title: 'Références et finalisation', description: 'Références du dossier et validation finale', icon: ioniconsDocumentTextOutline, status: 'neutral' }
+  { id: 1, key: 'clientSample', icon: ioniconsPersonOutline, status: 'neutral' },
+  { id: 2, key: 'sampling', icon: ioniconsEyedropOutline, status: 'neutral' },
+  { id: 3, key: 'analyses', icon: ioniconsFlaskOutline, status: 'neutral' },
+  { id: 4, key: 'references', icon: ioniconsDocumentTextOutline, status: 'neutral' }
 ])
 
 const openStep = ref<number | null>(null)
@@ -81,10 +82,10 @@ watch(() => completed.value && invalidStepIds.value.length === 0, isReady => emi
         </span>
         <div class="flex flex-col items-center gap-0.5">
           <span class="text-base font-semibold" :class="statusConfig[step.status].title">
-            {{ step.title }}
+            {{ t(`steps.${step.key}.title`) }}
           </span>
           <span class="text-sm text-balance" :class="statusConfig[step.status].description">
-            {{ step.description }}
+            {{ t(`steps.${step.key}.description`) }}
           </span>
         </div>
         <ion-ripple-effect :class="statusConfig[step.status].ripple" />

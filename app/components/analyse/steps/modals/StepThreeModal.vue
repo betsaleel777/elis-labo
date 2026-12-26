@@ -13,6 +13,7 @@ const emit = defineEmits<{
   error: [hasError: boolean]
 }>()
 const { stepThreeSchema, state } = useAnalyseRequestForm()
+const { t } = useI18n()
 const form = useTemplateRef('form')
 const hasErrors = computed(() => (form.value?.errors?.length ?? 0) > 0)
 
@@ -29,8 +30,6 @@ watch(() => [state.value.analysisServiceUids, state.value.sampleTemplateUid, sta
 const onNext = async () => {
   if (await form.value?.validate({ silent: true })) emit('validate')
 }
-
-const sampleTemplates = [{ label: 'Modèle eau potable', value: 'eau-potable' }, { label: 'Modèle eau usée', value: 'eau-usee' }, { label: 'Modèle alimentaire', value: 'alimentaire' }]
 
 const { getList: getListAnalysisSpecification } = useAnalysisSpecifications()
 const { getList: getListAnalysisProfile } = useAnalysisProfiles()
@@ -64,34 +63,35 @@ watch(() => props.isOpen, open => {
           </ion-button>
         </ion-buttons>
         <ion-title>
-          <span class="text-base font-semibold text-primary">Analyses</span>
+          <span class="text-base font-semibold text-primary">{{ t('steps.analyses.title') }}</span>
         </ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content class="ion-padding">
       <UForm ref="form" :schema="stepThreeSchema" :state="state" class="flex flex-col gap-4">
-        <UFormField name="analysisServiceUids" label="Analyses de laboratoire"
-          description="Sélectionner les analyses à réaliser." required>
-          <MultiSelectField v-model="state.analysisServiceUids" :items="labAnalyses" title="Analyses de laboratoire" placeholder="Choisir des analyses" />
+        <UFormField name="analysisServiceUids" :label="t('fields.analysisServices.label')"
+          :description="t('fields.analysisServices.description')" required>
+          <MultiSelectField v-model="state.analysisServiceUids" :items="labAnalyses" :title="t('fields.analysisServices.label')"
+            :placeholder="t('fields.analysisServices.placeholder')" />
         </UFormField>
 
-        <UFormField name="sampleTemplateUid" label="Sample Template" description="Sélectionner un modèle d'analyse pour cet échantillon.">
-          <SelectField v-model="state.sampleTemplateUid" :items="sampleTemplates" title="Sample Template" placeholder="Choisir un modèle" />
+        <UFormField name="analysisProfileUids" :label="t('fields.analysisProfiles.label')"
+          :description="t('fields.analysisProfiles.description')">
+          <MultiSelectField v-model="state.analysisProfileUids" :items="analysisProfiles" :title="t('fields.analysisProfiles.label')"
+            :placeholder="t('fields.analysisProfiles.placeholder')" />
         </UFormField>
 
-        <UFormField name="analysisProfileUids" label="Analysis Profiles" description="Sélectionner des profils d'analyse pour cet échantillon.">
-          <MultiSelectField v-model="state.analysisProfileUids" :items="analysisProfiles" title="Analysis Profiles" placeholder="Choisir des profils" />
+        <UFormField name="analysisSpecificationUid" :label="t('fields.analysisSpecification.label')"
+          :description="t('fields.analysisSpecification.description')">
+          <SelectField v-model="state.analysisSpecificationUid" :items="analysisSpecifications"
+            :title="t('fields.analysisSpecification.label')" :placeholder="t('fields.analysisSpecification.placeholder')" />
         </UFormField>
 
-        <UFormField name="analysisSpecificationUid" label="Analysis Specification"
-          description="Sélectionner une spécification d'analyse pour cet échantillon.">
-          <SelectField v-model="state.analysisSpecificationUid" :items="analysisSpecifications" title="Analysis Specification" placeholder="Choisir une spécification" />
-        </UFormField>
-
-        <UFormField name="publicationSpecificationUid" label="Publication Specification"
-          description="Spécification d'analyse à utiliser dans le rapport de publication.">
-          <SelectField v-model="state.publicationSpecificationUid" :items="analysisSpecifications" title="Publication Specification" placeholder="Choisir une spécification" />
+        <UFormField name="publicationSpecificationUid" :label="t('fields.publicationSpecification.label')"
+          :description="t('fields.publicationSpecification.description')">
+          <SelectField v-model="state.publicationSpecificationUid" :items="analysisSpecifications"
+            :title="t('fields.publicationSpecification.label')" :placeholder="t('fields.publicationSpecification.placeholder')" />
         </UFormField>
       </UForm>
     </ion-content>
@@ -99,8 +99,8 @@ watch(() => props.isOpen, open => {
     <ion-footer class="ion-no-border">
       <ion-toolbar>
         <div class="flex gap-2 px-4 pb-2">
-          <UButton label="Précédent" color="neutral" variant="subtle" block @click="emit('previous')" />
-          <UButton label="Suivant" color="primary" block :disabled="hasErrors" @click="onNext" />
+          <UButton :label="t('common.previous')" color="neutral" variant="subtle" block @click="emit('previous')" />
+          <UButton :label="t('common.next')" color="primary" block :disabled="hasErrors" @click="onNext" />
         </div>
       </ion-toolbar>
     </ion-footer>

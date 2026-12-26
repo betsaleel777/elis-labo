@@ -1,0 +1,282 @@
+{
+  "app": {
+    "title": "Demandes d’analyse",
+    "newRequest": "Nouvelle demande",
+    "saveRequest": "Enregistrer la demande",
+    "downloading": "Téléchargement des données…",
+    "exitTitle": "Quitter l’application",
+    "exitMessage": "Voulez-vous réellement quitter l’application ?",
+    "exitConfirm": "Quitter"
+  },
+  "menu": {
+    "settingsOnline": "Paramètres, en ligne",
+    "settingsOffline": "Paramètres, hors ligne",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "guest": "Invité",
+    "darkMode": "Mode sombre",
+    "language": "Langue",
+    "updateData": "Mettre à jour les données",
+    "logout": "Déconnexion"
+  },
+  "list": {
+    "emptyTitle": "Aucune demande d’analyse",
+    "emptyDescription": "Créez une première demande pour la voir apparaître ici.",
+    "errorTitle": "Liste indisponible",
+    "requestFallback": "Demande #{id}"
+  },
+  "syncStatus": {
+    "PENDING": "En attente",
+    "SYNCED": "Envoyée",
+    "FAIL": "Échec"
+  },
+  "toast": {
+    "loginSuccess": "Connexion réussie",
+    "loginFailed": "Connexion impossible",
+    "logoutFailed": "Déconnexion impossible",
+    "dataNotDownloaded": "Données non téléchargées",
+    "requestSent": {
+      "title": "Demande envoyée au laboratoire",
+      "description": "Elle est enregistrée côté serveur."
+    },
+    "requestRejected": {
+      "title": "Demande enregistrée, mais refusée à l’envoi"
+    },
+    "requestSaved": {
+      "title": "Demande enregistrée",
+      "description": "La demande a bien été enregistrée."
+    },
+    "saveFailed": {
+      "title": "Enregistrement impossible"
+    }
+  },
+  "common": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "search": "Rechercher…",
+    "none": "Aucun",
+    "noResults": "Aucun résultat",
+    "noOptions": "Aucune option disponible"
+  },
+  "auth": {
+    "subtitle": "Connectez-vous pour accéder à votre laboratoire",
+    "submit": "Se connecter",
+    "username": "Nom d’utilisateur",
+    "password": "Mot de passe",
+    "url": "Adresse du serveur",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
+  },
+  "steps": {
+    "clientSample": {
+      "title": "Client et échantillon",
+      "description": "Informations du client et identification de l’échantillon"
+    },
+    "sampling": {
+      "title": "Prélèvement et conservation",
+      "description": "Conditions de prélèvement et de conservation"
+    },
+    "analyses": {
+      "title": "Analyses",
+      "description": "Sélection et résultats des analyses"
+    },
+    "references": {
+      "title": "Références et finalisation",
+      "description": "Références du dossier et validation finale"
+    }
+  },
+  "fields": {
+    "client": {
+      "label": "Client",
+      "description": "Sélectionner le client pour cet échantillon.",
+      "placeholder": "Choisir un client"
+    },
+    "contact": {
+      "label": "Contact",
+      "description": "Sélectionner le contact principal pour cet échantillon.",
+      "placeholder": "Choisir un contact"
+    },
+    "ccContacts": {
+      "label": "Contacts en copie",
+      "description": "Contacts en copie des notifications par e-mail.",
+      "placeholder": "Choisir des contacts"
+    },
+    "ccEmails": {
+      "label": "Adresses e-mail",
+      "description": "Adresses e-mail supplémentaires à notifier en copie."
+    },
+    "numberOfSamples": {
+      "label": "Nombre d’échantillons",
+      "description": "Nombre d’échantillons à créer avec les informations fournies."
+    },
+    "clientSampleId": {
+      "label": "ID échantillon du client",
+      "description": "Identifiant de l’échantillon côté client.",
+      "placeholder": "Identifiant client"
+    },
+    "composed": {
+      "label": "Composé"
+    },
+    "dateSampled": {
+      "label": "Date de prélèvement",
+      "description": "Date à laquelle l’échantillon a été prélevé."
+    },
+    "sampleType": {
+      "label": "Type d’échantillon",
+      "description": "Nature de l’échantillon prélevé.",
+      "placeholder": "Choisir un type"
+    },
+    "samplePoint": {
+      "label": "Point de prélèvement",
+      "description": "Lieu où l’échantillon a été prélevé.",
+      "placeholder": "Choisir un point"
+    },
+    "samplingDeviation": {
+      "label": "Écart de prélèvement",
+      "description": "Écart constaté par rapport au protocole de prélèvement.",
+      "placeholder": "Choisir un écart"
+    },
+    "environmentalConditions": {
+      "label": "Conditions environnementales",
+      "description": "Conditions environnementales lors du prélèvement.",
+      "placeholder": "Température, météo, …"
+    },
+    "sampleCondition": {
+      "label": "État de l’échantillon",
+      "description": "État de l’échantillon.",
+      "placeholder": "Choisir un état"
+    },
+    "container": {
+      "label": "Contenant",
+      "description": "Sélectionner un contenant pour cet échantillon.",
+      "placeholder": "Choisir un contenant"
+    },
+    "preservation": {
+      "label": "Préservation",
+      "description": "Sélectionner la préservation nécessaire pour cet échantillon.",
+      "placeholder": "Choisir une préservation"
+    },
+    "preservationDate": {
+      "label": "Date de conservation",
+      "description": "Date de conservation de l’échantillon."
+    },
+    "storedBy": {
+      "label": "Personne ayant stocké",
+      "description": "Personne ayant conservé l’échantillon.",
+      "placeholder": "Choisir une personne"
+    },
+    "storageLocation": {
+      "label": "Lieu de conservation",
+      "description": "Lieu où l’échantillon est conservé.",
+      "placeholder": "Choisir un emplacement"
+    },
+    "analysisServices": {
+      "label": "Analyses de laboratoire",
+      "description": "Sélectionner les analyses à réaliser.",
+      "placeholder": "Choisir des analyses"
+    },
+    "analysisProfiles": {
+      "label": "Profils d’analyse",
+      "description": "Sélectionner des profils d’analyse pour cet échantillon.",
+      "placeholder": "Choisir des profils"
+    },
+    "analysisSpecification": {
+      "label": "Spécification d’analyse",
+      "description": "Sélectionner une spécification d’analyse pour cet échantillon.",
+      "placeholder": "Choisir une spécification"
+    },
+    "publicationSpecification": {
+      "label": "Spécification de publication",
+      "description": "Spécification d’analyse à utiliser dans le rapport de publication.",
+      "placeholder": "Choisir une spécification"
+    },
+    "clientOrderNumber": {
+      "label": "Numéro de commande du client",
+      "description": "Numéro de commande côté client pour cette demande.",
+      "placeholder": "Numéro de commande"
+    },
+    "clientReference": {
+      "label": "Référence client",
+      "description": "Référence côté client pour cette demande.",
+      "placeholder": "Référence"
+    },
+    "priority": {
+      "label": "Priorité",
+      "placeholder": "Choisir une priorité"
+    },
+    "remarks": {
+      "label": "Remarques",
+      "description": "Remarques et commentaires pour cette demande.",
+      "placeholder": "Remarques…"
+    },
+    "excludeFromInvoice": {
+      "label": "Exclus de la facture",
+      "description": "Les analyses de cette demande ne seront pas facturées."
+    },
+    "internalUse": {
+      "label": "Usage interne",
+      "description": "Réserve l’échantillon pour un usage interne : accessible uniquement par le personnel du laboratoire, non par les clients."
+    }
+  },
+  "validation": {
+    "usernameRequired": "Le nom d’utilisateur est obligatoire.",
+    "passwordRequired": "Le mot de passe est obligatoire.",
+    "urlRequired": "L’adresse du serveur est obligatoire.",
+    "clientRequired": "Le client est obligatoire.",
+    "contactRequired": "Le contact est obligatoire.",
+    "emailsInvalid": "Liste d’e-mails invalide (séparer par des virgules).",
+    "samplesNumber": "Le nombre d’échantillons doit être un nombre.",
+    "samplesInteger": "Le nombre d’échantillons doit être entier.",
+    "samplesMin": "Au moins un échantillon est requis.",
+    "dateSampledRequired": "La date de prélèvement est obligatoire.",
+    "dateInvalid": "Date invalide (attendu AAAA-MM-JJ).",
+    "sampleTypeRequired": "Le type d’échantillon est obligatoire.",
+    "analysisRequired": "Choisir au moins une analyse, un modèle ou un profil."
+  },
+  "priority": {
+    "veryHigh": "Très haute",
+    "high": "Haute",
+    "normal": "Normale",
+    "low": "Basse",
+    "veryLow": "Très basse"
+  },
+  "errors": {
+    "api": {
+      "OFFLINE": "Aucune connexion réseau. Vous pourrez les récupérer depuis « Mettre à jour les données ».",
+      "UNAUTHORIZED": "Identifiants refusés par le serveur. Reconnectez-vous.",
+      "INVALID_URL": "Adresse du serveur invalide. Vérifiez l’adresse saisie.",
+      "INVALID_RESPONSE": "Réponse inattendue du serveur. Réessayez plus tard.",
+      "SERVER_ERROR": "Le serveur a rencontré une erreur. Réessayez plus tard.",
+      "fallback": "Les données n’ont pas pu être téléchargées. Réessayez."
+    },
+    "login": {
+      "INVALID_CREDENTIALS": "Nom d’utilisateur ou mot de passe incorrect.",
+      "INVALID_URL": "Adresse du serveur invalide. Vérifiez l’adresse saisie.",
+      "OFFLINE": "Aucune connexion réseau. Vérifiez votre connexion et réessayez.",
+      "INVALID_RESPONSE": "Réponse inattendue du serveur. Réessayez plus tard.",
+      "SERVER_ERROR": "Le serveur a rencontré une erreur. Réessayez plus tard.",
+      "fallback": "Impossible de se connecter. Réessayez."
+    },
+    "sync": {
+      "OFFLINE": "Aucune connexion réseau au moment de l’envoi.",
+      "UNAUTHORIZED": "Session expirée. Reconnectez-vous, puis réessayez.",
+      "SERVER_ERROR": "Le serveur a rencontré une erreur. L’envoi sera repris plus tard.",
+      "ALREADY_PROCESSED": "Cette demande a déjà été traitée.",
+      "CLIENT_NOT_FOUND": "Client introuvable en local. Relancez la mise à jour des données.",
+      "INVALID_URL": "Adresse du serveur invalide. Vérifiez l’adresse saisie.",
+      "INVALID_RESPONSE": "Réponse inattendue du serveur. Réessayez plus tard.",
+      "fallback": "Corrigez la demande avant de réessayer."
+    },
+    "analyseRequest": {
+      "INVALID_INPUT": "La demande est incomplète ou mal formée. Vérifiez les étapes.",
+      "CLIENT_NOT_FOUND": "Client introuvable en local. Relancez la mise à jour des données.",
+      "CLIENT_PATH_MISSING": "Client incomplet en local. Relancez la mise à jour des données.",
+      "SAVE_FAILED": "La demande n’a pas pu être enregistrée. Réessayez.",
+      "LIST_FAILED": "Les demandes enregistrées n’ont pas pu être lues.",
+      "fallback": "La demande n’a pas pu être enregistrée. Réessayez."
+    }
+  }
+}

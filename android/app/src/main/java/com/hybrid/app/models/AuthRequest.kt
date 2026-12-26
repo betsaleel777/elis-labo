@@ -41,4 +41,6 @@ data class UserProfile(
 data class AuthState(
     val loggedIn: Boolean,
     val profile: UserProfile? = null,
+    /** Première connexion : les données de référence restent à télécharger. */
+    val firstConnexion: Boolean = false,
 )

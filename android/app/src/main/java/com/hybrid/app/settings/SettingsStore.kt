@@ -19,6 +19,7 @@ private const val KEY_ROLES = "roles"
 private const val KEY_LANGUAGE = "language"
 private const val KEY_LAST_LOGIN_AT = "last_login_at"
 private const val KEY_LAST_DATA_UPDATE_AT = "last_data_update_at"
+private const val KEY_FIRST_CONNEXION = "first_connexion"
 
 private const val DEFAULT_LANGUAGE = "fr"
 
@@ -64,8 +65,21 @@ object SettingsStore {
             .remove(KEY_ROLES)
             .remove(KEY_LAST_LOGIN_AT)
             .remove(KEY_LAST_DATA_UPDATE_AT)
+            .remove(KEY_FIRST_CONNEXION)
         }
     }
+
+    /**
+     * Vrai après une connexion réussie : le web s'en sert pour décider s'il faut
+     * télécharger les données de référence. Faux par défaut, et de nouveau faux
+     * après la déconnexion (clear() supprime la clé, donc on retombe sur la
+     * valeur par défaut). Écrit uniquement ici, côté Kotlin.
+     */
+    var firstConnexion: Boolean
+        get() = store.getBoolean(KEY_FIRST_CONNEXION, false)
+        set(value) {
+            store.edit(commit = true) { putBoolean(KEY_FIRST_CONNEXION, value) }
+        }
 
     /** "fr" ou "en". Survit à la déconnexion. */
     var language: String
